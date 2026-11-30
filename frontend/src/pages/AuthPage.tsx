@@ -1,0 +1,85 @@
+import { useState, type FormEvent } from "react";
+import { Link, Navigate, useNavigate, useSearchParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import { useAuth } from "../auth/AuthContext";
+import Icon from "../components/Icon";
+import { ErrorBox } from "../components/Status";
+
+/** Only allow redirects to pages of this site (never to another website). */
+function safeNext(next: string | null): string {
+  return next && next.startsWith("/") && !next.startsWith("//") ? next : "/farms";
+}
+
+export default function AuthPage({ mode }: { mode: "login" | "register" }) {
+  const { t } = useTranslation();
+  const { user, login, register } = useAuth();
+  const [params] = useSearchParams();
+  const navigate = useNavigate();
+  const next = safeNext(params.get("next"));
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState<unknown>(null);
+  const [busy, setBusy] = useState(false);
+
+  if (user) return <Navigate to={next} replace />;
+
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    setError(null);
+    setBusy(true);
+    try {
+      if (mode === "register") await register(name, email, password);
+      else await login(email, password);
+      navigate(next, { replace: true });
+    } catch (err) {
+      setError(err);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const isRegister = mode === "register";
+  const other = isRegister ? "/login" : "/register";
+  const perks: [string, string][] = [["farm", t("auth.perk1")], ["spark", t("auth.perk2")], ["eye", t("auth.perk3")]];
+  return (
+    <div className="max-w-5xl mx-auto grid overflow-hidden rounded-3xl shadow-lift lg:grid-cols-2 bg-white">
+      <div className="bg-gradient-to-br from-brand-dark via-brand to-brand-mid text-white p-8 lg:p-10 flex flex-col justify-center">
+        <span className="grid place-items-center h-14 w-14 rounded-2xl bg-white/15 ring-1 ring-white/25 mb-5"><Icon name="leaf" size={30} /></span>
+        <h1 className="text-3xl font-bold">{t(isRegister ? "auth.registerTitle" : "auth.loginTitle")}</h1>
+        <p className="text-white/80 mt-2">{t("auth.why")}</p>
+        <ul className="mt-6 space-y-3">
+          {perks.map(([icon, text], i) => (
+            <li key={i} className="flex items-center gap-3"><span className="grid place-items-center h-9 w-9 rounded-xl bg-white/15"><Icon name={icon} /></span>{text}</li>
+          ))}
+        </ul>
+      </div>
+      <form onSubmit={submit} className="p-8 lg:p-10 space-y-4">
+        {isRegister && (
+          <label className="label">{t("auth.name")}
+            <input required maxLength={80} value={name} onChange={(e) => setName(e.target.value)} className="input" autoComplete="name" />
+          </label>
+        )}
+        <label className="label">{t("auth.email")}
+          <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} dir="ltr" className="input" autoComplete="email" />
+        </label>
+        <label className="label">{t("auth.password")}
+          <input required type="password" minLength={isRegister ? 8 : 1} value={password}
+                 onChange={(e) => setPassword(e.target.value)} dir="ltr" className="input"
+                 autoComplete={isRegister ? "new-password" : "current-password"} />
+          {isRegister && <span className="text-xs text-black/50">{t("auth.passwordHint")}</span>}
+        </label>
+        {error != null && <ErrorBox error={error} />}
+        <button type="submit" disabled={busy} className="btn-primary w-full py-3 text-base">
+          {busy ? t("common.loading") : t(isRegister ? "auth.registerButton" : "auth.loginButton")}
+        </button>
+        <p className="text-sm text-center text-black/60">
+          {t(isRegister ? "auth.haveAccount" : "auth.noAccount")}{" "}
+          <Link className="text-brand font-semibold hover:underline" to={`${other}?next=${encodeURIComponent(next)}`}>
+            {t(isRegister ? "nav.login" : "nav.register")}
+          </Link>
+        </p>
+      </form>
+    </div>
+  );
+}

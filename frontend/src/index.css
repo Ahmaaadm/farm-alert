@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { min-height: 100%; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans Arabic", Tahoma, sans-serif;
+  color: #1C2A1E;
+  background:
+    radial-gradient(1200px 420px at 100% -10%, rgba(78,122,83,0.10), transparent 60%),
+    radial-gradient(900px 380px at -10% 0%, rgba(200,129,26,0.06), transparent 60%),
+    #F4F6F1;
+}
+@layer components {
+  .card { @apply bg-white rounded-2xl shadow-card border border-black/5 p-5; }
+  .card-title { @apply flex items-center gap-2 font-semibold text-ink mb-3; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 font-semibold transition; }
+  .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 font-semibold transition bg-brand text-white hover:bg-brand-dark disabled:opacity-50; }
+  .btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 font-semibold transition border border-black/10 bg-white hover:bg-brand-light; }
+  .input { @apply mt-1 w-full rounded-xl border border-black/10 bg-white px-3 py-2 outline-none focus:border-brand focus:ring-2 focus:ring-brand/20; }
+  .label { @apply block text-sm font-medium text-black/70; }
+}
+.leaflet-container { font-family: inherit; }

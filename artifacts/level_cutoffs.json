@@ -1,0 +1,8 @@
+{
+  "watch_z": -0.2,
+  "stress_z": -0.6,
+  "oof_macro_f1": 0.5128475724179142,
+  "oof_macro_f1_default_cuts": 0.4304337930894962,
+  "oof_pred_z_std": 0.5831009167186015,
+  "true_z_std": 0.9471563368774166
+}

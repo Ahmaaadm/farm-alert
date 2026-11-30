@@ -1,0 +1,37 @@
+{
+  "model_version": "lgbm-v2-2026-11-07",
+  "trained_at": "2026-11-07T20:21:50.883646+00:00",
+  "features": [
+    "ndvi_now",
+    "ndvi_prev",
+    "ndvi_last_year",
+    "ndvi_anomaly",
+    "rain_1m",
+    "rain_3m_anomaly",
+    "rain_6m_anomaly",
+    "temp_anomaly",
+    "month_num",
+    "district_code",
+    "z_now",
+    "ndvi_change",
+    "ndvi_normal_next",
+    "ndvi_std_next",
+    "normal_change"
+  ],
+  "best_n_trees": 150,
+  "val_mae_trainonly_model": 0.031994691687925854,
+  "level_cutoffs": {
+    "watch_z": -0.2,
+    "stress_z": -0.6,
+    "oof_macro_f1": 0.5128475724179142,
+    "oof_macro_f1_default_cuts": 0.4304337930894962,
+    "oof_pred_z_std": 0.5831009167186015,
+    "true_z_std": 0.9471563368774166
+  },
+  "val_levels": {
+    "stress_f1_learned_cuts": 0.46788560712611343,
+    "stress_f1_default_cuts": 0.2844950213371266
+  },
+  "train_rows": 50352,
+  "val_rows": 6789
+}
