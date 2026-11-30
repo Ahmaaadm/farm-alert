@@ -78,7 +78,12 @@ def make_venv() -> None:
     if not INSTALLED_MARK.exists() or INSTALLED_MARK.stat().st_mtime < REQUIREMENTS.stat().st_mtime:
         say("installing the Python packages (once, takes a few minutes)")
         run([VENV_PY, "-m", "pip", "install", "--upgrade", "pip"])
-        run([VENV_PY, "-m", "pip", "install", "-r", REQUIREMENTS])
+        if subprocess.call([str(VENV_PY), "-m", "pip", "install", "-r", str(REQUIREMENTS)]) != 0:
+            shutil.rmtree(VENV, ignore_errors=True)   # start clean next time
+            fail("installing the Python packages failed (see the messages above).\n"
+                 "  Check the internet connection. If it says a package could not be built, this Python\n"
+                 f"  version ({sys.version.split()[0]}) is too new for some packages: install Python 3.12\n"
+                 "  from https://www.python.org/downloads/ and run start.py with it.")
         INSTALLED_MARK.write_text("ok")
 
 
@@ -260,7 +265,11 @@ def main() -> None:
     if not args.inside_venv:                       # part 1: plain Python, no packages needed
         if sys.version_info < (3, 11):
             fail(f"Python 3.11 or newer is needed (this is {sys.version.split()[0]}).")
+        if sys.version_info >= (3, 15):
+            say(f"note: Python {sys.version.split()[0]} is newer than the tested versions (3.12-3.14). "
+                "If installing the packages fails, install Python 3.13.")
         os.chdir(ROOT)
+        os.environ["PYTHONUTF8"] = "1"            # Windows: read/write every text file as UTF-8
         make_env_file()
         make_venv()
         # continue with the Python inside .venv, which has all the packages

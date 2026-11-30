@@ -18,23 +18,25 @@ AI agent to turn the results into short, crop-specific advice.
 
 | Program | Download | Note |
 |---|---|---|
-| Python 3.11 or newer | https://www.python.org/downloads/ | Windows: tick **"Add python.exe to PATH"** in the installer |
+| Python **3.13** (3.12-3.14 also work) | https://www.python.org/downloads/ | Windows: tick **"Add python.exe to PATH"** in the installer |
 | Node.js 20 or newer (LTS) | https://nodejs.org/ | keep the default options |
 | PostgreSQL 15 or newer | https://www.postgresql.org/download/ | **remember the password** you give the `postgres` user; keep port 5432 |
 
 **2. Get the project:** on GitHub click **Code -> Download ZIP** and unzip it, or `git clone <repo link>`.
 
-**3. Run one command** in a terminal opened in the project folder
-(Windows: open the folder, type `cmd` in the address bar, press Enter):
+**3. Start it:**
 
-```bash
-python start.py          # macOS/Linux: python3 start.py
-```
+- **Windows:** double-click **`start-windows.bat`** in the project folder.
+  (If Windows shows "Windows protected your PC", click *More info -> Run anyway*.)
+- **macOS / Linux:** open a terminal in the project folder and run `python3 start.py`.
 
 The first time it creates the settings file, installs the Python and website packages, asks once
 for the PostgreSQL `postgres` password to create the database, and fills it with the forecasts of the
 included trained model (about 5-10 minutes in total). Then the website opens in the browser.
-Next times `python start.py` starts in a few seconds. **Ctrl+C** stops it.
+Next times it starts in a few seconds. To stop it, press **Ctrl+C** in its black window (or close the window).
+
+Windows tips: if Windows Firewall asks about Python or Node.js, click *Allow* (the website only runs on this computer).
+If `python` opens the Microsoft Store, Python is not installed yet (or "Add python.exe to PATH" was not ticked).
 
 Optional: put an OpenAI key in `.env` (`OPENAI_API_KEY=...`) for AI-written advice; without it the
 app uses its rule-based advice and works offline. Ready-made examples to try: [docs/DEMO_EXAMPLES.md](docs/DEMO_EXAMPLES.md).
@@ -57,7 +59,7 @@ ml/            machine-learning pipeline (clean -> districts -> features -> trai
 backend/       Flask API, accounts, AI advisor (services/agent.py, llm.py, rules.py)
 frontend/      React + TypeScript website (pages/, components/, i18n/ en + ar)
 db/schema.sql  PostgreSQL tables
-start.py       one command to set up and run everything
+start.py       one command to set up and run everything (start-windows.bat: double-click version)
 artifacts/     the trained model (the pipeline adds its other outputs here)
 data/raw/      input data (NASA MODIS NDVI, NASA POWER weather, district boundaries, crop rules)
 tests/         54 automated tests (pytest); frontend tests with Vitest
