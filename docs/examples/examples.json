@@ -1,0 +1,1963 @@
+[
+ {
+  "expected": "stress",
+  "point_id": "P253",
+  "place": "El Nabatieh",
+  "lat": 33.3224,
+  "lon": 35.4723,
+  "crop": "olives",
+  "irrigated": false,
+  "response": {
+   "point": {
+    "point_id": "P253",
+    "name": "P253",
+    "district": "El Nabatieh",
+    "district_code": "LB44",
+    "distance_km": 0.0
+   },
+   "forecast": {
+    "target_month": "2026-10",
+    "level": "stress",
+    "z_score": -1.38,
+    "ndvi_pred": 0.253,
+    "ndvi_normal": 0.286,
+    "drivers": [
+     {
+      "feature": "greenness_now",
+      "label": "Greenness this month",
+      "value": 0.225,
+      "normal": 0.271,
+      "value_text": "0.23",
+      "normal_text": "normal for September here: 0.27",
+      "direction": "negative",
+      "toward": "pushes toward stress",
+      "strength": "strong",
+      "strength_text": "strong effect"
+     },
+     {
+      "feature": "rain_6m",
+      "label": "Rain over the last 6 months",
+      "value": 51.4,
+      "normal": 34.7,
+      "value_text": "51 mm",
+      "normal_text": "normal for these 6 months here: 35 mm",
+      "direction": "positive",
+      "toward": "pushes toward normal",
+      "strength": "small",
+      "strength_text": "small effect"
+     }
+    ]
+   },
+   "similar_seasons": {
+    "stressed": 1,
+    "total": 5,
+    "items": [
+     {
+      "month": "2007-07",
+      "distance": 2.179,
+      "point_id": "P249",
+      "next_level": "normal",
+      "temp_anomaly": 0.47,
+      "rain_3m_anomaly": 1.153
+     },
+     {
+      "month": "2014-08",
+      "distance": 2.312,
+      "point_id": "P249",
+      "next_level": "stress",
+      "temp_anomaly": -0.2,
+      "rain_3m_anomaly": -0.174
+     },
+     {
+      "month": "2014-09",
+      "distance": 2.47,
+      "point_id": "P249",
+      "next_level": "watch",
+      "temp_anomaly": -1.61,
+      "rain_3m_anomaly": 0.52
+     },
+     {
+      "month": "2021-10",
+      "distance": 2.824,
+      "point_id": "P244",
+      "next_level": "normal",
+      "temp_anomaly": -0.28,
+      "rain_3m_anomaly": -0.063
+     },
+     {
+      "month": "2008-10",
+      "distance": 2.839,
+      "point_id": "P253",
+      "next_level": "watch",
+      "temp_anomaly": -0.77,
+      "rain_3m_anomaly": 0.256
+     }
+    ]
+   },
+   "recommendation": {
+    "why": [
+     "Greenness this month: 0.23 (normal for September here: 0.27) - pushes toward stress (strong effect)",
+     "Rain over the last 6 months: 51 mm (normal for these 6 months here: 35 mm) - pushes toward normal (small effect)",
+     "The forecast month falls in the sensitive period of olives (Apr-Jun and Sep-Oct)."
+    ],
+    "level": "stress",
+    "actions": [
+     {
+      "action": "Give one supplementary irrigation before flowering or during fruit growth",
+      "reason": "Crop guidance for olives at the stress level"
+     },
+     {
+      "action": "Delay heavy pruning",
+      "reason": "Crop guidance for olives at the stress level"
+     },
+     {
+      "action": "No fertilizer until rain",
+      "reason": "Crop guidance for olives at the stress level"
+     }
+    ],
+    "summary": "Vegetation is expected to be under drought stress next month.",
+    "evidence": "1 of 5 similar past seasons in this district turned into stress the next month (3 of 5 watch or stress).",
+    "confidence": "medium",
+    "disclaimer": "Decision support only. Please confirm with a local agronomist before acting."
+   },
+   "source": "fallback",
+   "cached": true,
+   "warning": null
+  }
+ },
+ {
+  "expected": "stress",
+  "point_id": "P265",
+  "place": "Marjaayoun",
+  "lat": 33.3223,
+  "lon": 35.6144,
+  "crop": "grapes",
+  "irrigated": false,
+  "response": {
+   "point": {
+    "point_id": "P265",
+    "name": "P265",
+    "district": "Marjaayoun",
+    "district_code": "LB43",
+    "distance_km": 0.0
+   },
+   "forecast": {
+    "target_month": "2026-10",
+    "level": "stress",
+    "z_score": -0.99,
+    "ndvi_pred": 0.283,
+    "ndvi_normal": 0.303,
+    "drivers": [
+     {
+      "feature": "greenness_now",
+      "label": "Greenness this month",
+      "value": 0.251,
+      "normal": 0.283,
+      "value_text": "0.25",
+      "normal_text": "normal for September here: 0.28",
+      "direction": "negative",
+      "toward": "pushes toward stress",
+      "strength": "strong",
+      "strength_text": "strong effect"
+     },
+     {
+      "feature": "rain_6m",
+      "label": "Rain over the last 6 months",
+      "value": 51.4,
+      "normal": 34.7,
+      "value_text": "51 mm",
+      "normal_text": "normal for these 6 months here: 35 mm",
+      "direction": "positive",
+      "toward": "pushes toward normal",
+      "strength": "small",
+      "strength_text": "small effect"
+     },
+     {
+      "feature": "rain_3m",
+      "label": "Rain over the last 3 months",
+      "value": 9.1,
+      "normal": 3.7,
+      "value_text": "9 mm",
+      "normal_text": "normal for these 3 months here: 4 mm",
+      "direction": "positive",
+      "toward": "pushes toward normal",
+      "strength": "small",
+      "strength_text": "small effect"
+     }
+    ]
+   },
+   "similar_seasons": {
+    "stressed": 1,
+    "total": 5,
+    "items": [
+     {
+      "month": "2006-08",
+      "distance": 1.171,
+      "point_id": "P261",
+      "next_level": "stress",
+      "temp_anomaly": -0.17,
+      "rain_3m_anomaly": 0.632
+     },
+     {
+      "month": "2007-07",
+      "distance": 1.504,
+      "point_id": "P262",
+      "next_level": "watch",
+      "temp_anomaly": 0.47,
+      "rain_3m_anomaly": 1.153
+     },
+     {
+      "month": "2018-08",
+      "distance": 1.82,
+      "point_id": "P247",
+      "next_level": "watch",
+      "temp_anomaly": -0.79,
+      "rain_3m_anomaly": 1.206
+     },
+     {
+      "month": "2008-10",
+      "distance": 1.996,
+      "point_id": "P260",
+      "next_level": "watch",
+      "temp_anomaly": -0.77,
+      "rain_3m_anomaly": 0.256
+     },
+     {
+      "month": "2006-09",
+      "distance": 2.07,
+      "point_id": "P260",
+      "next_level": "normal",
+      "temp_anomaly": -0.28,
+      "rain_3m_anomaly": 0.246
+     }
+    ]
+   },
+   "recommendation": {
+    "why": [
+     "Greenness this month: 0.25 (normal for September here: 0.28) - pushes toward stress (strong effect)",
+     "Rain over the last 6 months: 51 mm (normal for these 6 months here: 35 mm) - pushes toward normal (small effect)",
+     "Rain over the last 3 months: 9 mm (normal for these 3 months here: 4 mm) - pushes toward normal (small effect)"
+    ],
+    "level": "stress",
+    "actions": [
+     {
+      "action": "Use deficit irrigation (small regular amounts)",
+      "reason": "Crop guidance for grapes at the stress level"
+     },
+     {
+      "action": "Keep leaves to shade the fruit",
+      "reason": "Crop guidance for grapes at the stress level"
+     },
+     {
+      "action": "Avoid fertilizer until stress ends",
+      "reason": "Crop guidance for grapes at the stress level"
+     }
+    ],
+    "summary": "Vegetation is expected to be under drought stress next month.",
+    "evidence": "1 of 5 similar past seasons in this district turned into stress the next month (4 of 5 watch or stress).",
+    "confidence": "medium",
+    "disclaimer": "Decision support only. Please confirm with a local agronomist before acting."
+   },
+   "source": "fallback",
+   "cached": true,
+   "warning": null
+  }
+ },
+ {
+  "expected": "stress",
+  "point_id": "P083",
+  "place": "Zahle",
+  "lat": 33.8258,
+  "lon": 35.9031,
+  "crop": "potatoes",
+  "irrigated": true,
+  "response": {
+   "point": {
+    "point_id": "P083",
+    "name": "P083",
+    "district": "Zahle",
+    "district_code": "LB25",
+    "distance_km": 0.0
+   },
+   "forecast": {
+    "target_month": "2026-10",
+    "level": "stress",
+    "z_score": -0.85,
+    "ndvi_pred": 0.353,
+    "ndvi_normal": 0.407,
+    "drivers": [
+     {
+      "feature": "greenness_now",
+      "label": "Greenness this month",
+      "value": 0.312,
+      "normal": 0.458,
+      "value_text": "0.31",
+      "normal_text": "normal for September here: 0.46",
+      "direction": "negative",
+      "toward": "pushes toward stress",
+      "strength": "strong",
+      "strength_text": "strong effect"
+     },
+     {
+      "feature": "temperature",
+      "label": "Temperature this month",
+      "value": 25.2,
+      "normal": 24.9,
+      "value_text": "25.2 °C",
+      "normal_text": "normal for September here: 24.9 °C",
+      "direction": "negative",
+      "toward": "pushes toward stress",
+      "strength": "small",
+      "strength_text": "small effect"
+     },
+     {
+      "feature": "rain_month",
+      "label": "Rain this month",
+      "value": 51.6,
+      "normal": 6.1,
+      "value_text": "52 mm",
+      "normal_text": "normal for September here: 6 mm",
+      "direction": "positive",
+      "toward": "pushes toward normal",
+      "strength": "small",
+      "strength_text": "small effect"
+     }
+    ]
+   },
+   "similar_seasons": {
+    "stressed": 2,
+    "total": 5,
+    "items": [
+     {
+      "month": "2023-06",
+      "distance": 8.112,
+      "point_id": "P080",
+      "next_level": "normal",
+      "temp_anomaly": -0.42,
+      "rain_3m_anomaly": 3.862
+     },
+     {
+      "month": "2006-10",
+      "distance": 9.3,
+      "point_id": "P090",
+      "next_level": "stress",
+      "temp_anomaly": -1.12,
+      "rain_3m_anomaly": 2.138
+     },
+     {
+      "month": "2018-08",
+      "distance": 9.449,
+      "point_id": "P081",
+      "next_level": "stress",
+      "temp_anomaly": -0.56,
+      "rain_3m_anomaly": 3.153
+     },
+     {
+      "month": "2009-09",
+      "distance": 9.989,
+      "point_id": "P083",
+      "next_level": "normal",
+      "temp_anomaly": -1.39,
+      "rain_3m_anomaly": 2.619
+     },
+     {
+      "month": "2023-12",
+      "distance": 10.076,
+      "point_id": "P084",
+      "next_level": "normal",
+      "temp_anomaly": 2.24,
+      "rain_3m_anomaly": 2.012
+     }
+    ]
+   },
+   "recommendation": {
+    "why": [
+     "Greenness this month: 0.31 (normal for September here: 0.46) - pushes toward stress (strong effect)",
+     "Temperature this month: 25.2 °C (normal for September here: 24.9 °C) - pushes toward stress (small effect)",
+     "Rain this month: 52 mm (normal for September here: 6 mm) - pushes toward normal (small effect)"
+    ],
+    "level": "stress",
+    "actions": [
+     {
+      "action": "Increase irrigation frequency with smaller amounts",
+      "reason": "Crop guidance for potatoes at the stress level"
+     },
+     {
+      "action": "Mulch to reduce evaporation",
+      "reason": "Crop guidance for potatoes at the stress level"
+     },
+     {
+      "action": "Irrigate early morning",
+      "reason": "Crop guidance for potatoes at the stress level"
+     }
+    ],
+    "summary": "Vegetation is expected to be under drought stress next month.",
+    "evidence": "2 of 5 similar past seasons in this district turned into stress the next month (2 of 5 watch or stress).",
+    "confidence": "medium",
+    "disclaimer": "Decision support only. Please confirm with a local agronomist before acting."
+   },
+   "source": "fallback",
+   "cached": true,
+   "warning": null
+  }
+ },
+ {
+  "expected": "stress",
+  "point_id": "P080",
+  "place": "Zahle",
+  "lat": 33.77,
+  "lon": 35.91,
+  "crop": "vegetables",
+  "irrigated": true,
+  "response": {
+   "point": {
+    "point_id": "P080",
+    "name": "P080",
+    "district": "Zahle",
+    "district_code": "LB25",
+    "distance_km": 0.0
+   },
+   "forecast": {
+    "target_month": "2026-10",
+    "level": "stress",
+    "z_score": -0.81,
+    "ndvi_pred": 0.232,
+    "ndvi_normal": 0.285,
+    "drivers": [
+     {
+      "feature": "greenness_now",
+      "label": "Greenness this month",
+      "value": 0.192,
+      "normal": 0.302,
+      "value_text": "0.19",
+      "normal_text": "normal for September here: 0.30",
+      "direction": "negative",
+      "toward": "pushes toward stress",
+      "strength": "strong",
+      "strength_text": "strong effect"
+     },
+     {
+      "feature": "rain_6m",
+      "label": "Rain over the last 6 months",
+      "value": 148.8,
+      "normal": 41.7,
+      "value_text": "149 mm",
+      "normal_text": "normal for these 6 months here: 42 mm",
+      "direction": "positive",
+      "toward": "pushes toward normal",
+      "strength": "moderate",
+      "strength_text": "moderate effect"
+     },
+     {
+      "feature": "rain_month",
+      "label": "Rain this month",
+      "value": 51.6,
+      "normal": 6.1,
+      "value_text": "52 mm",
+      "normal_text": "normal for September here: 6 mm",
+      "direction": "positive",
+      "toward": "pushes toward normal",
+      "strength": "small",
+      "strength_text": "small effect"
+     }
+    ]
+   },
+   "similar_seasons": {
+    "stressed": 2,
+    "total": 5,
+    "items": [
+     {
+      "month": "2023-06",
+      "distance": 7.992,
+      "point_id": "P080",
+      "next_level": "normal",
+      "temp_anomaly": -0.42,
+      "rain_3m_anomaly": 3.862
+     },
+     {
+      "month": "2006-10",
+      "distance": 9.127,
+      "point_id": "P090",
+      "next_level": "stress",
+      "temp_anomaly": -1.12,
+      "rain_3m_anomaly": 2.138
+     },
+     {
+      "month": "2018-08",
+      "distance": 9.353,
+      "point_id": "P095",
+      "next_level": "stress",
+      "temp_anomaly": -0.56,
+      "rain_3m_anomaly": 3.153
+     },
+     {
+      "month": "2023-12",
+      "distance": 9.597,
+      "point_id": "P084",
+      "next_level": "normal",
+      "temp_anomaly": 2.24,
+      "rain_3m_anomaly": 2.012
+     },
+     {
+      "month": "2009-09",
+      "distance": 9.989,
+      "point_id": "P083",
+      "next_level": "normal",
+      "temp_anomaly": -1.39,
+      "rain_3m_anomaly": 2.619
+     }
+    ]
+   },
+   "recommendation": {
+    "why": [
+     "Greenness this month: 0.19 (normal for September here: 0.30) - pushes toward stress (strong effect)",
+     "Rain over the last 6 months: 149 mm (normal for these 6 months here: 42 mm) - pushes toward normal (moderate effect)",
+     "Rain this month: 52 mm (normal for September here: 6 mm) - pushes toward normal (small effect)"
+    ],
+    "level": "stress",
+    "actions": [
+     {
+      "action": "Use drip irrigation at dawn",
+      "reason": "Crop guidance for vegetables at the stress level"
+     },
+     {
+      "action": "Mulch the beds",
+      "reason": "Crop guidance for vegetables at the stress level"
+     },
+     {
+      "action": "Use shade nets during heat waves",
+      "reason": "Crop guidance for vegetables at the stress level"
+     }
+    ],
+    "summary": "Vegetation is expected to be under drought stress next month.",
+    "evidence": "2 of 5 similar past seasons in this district turned into stress the next month (2 of 5 watch or stress).",
+    "confidence": "medium",
+    "disclaimer": "Decision support only. Please confirm with a local agronomist before acting."
+   },
+   "source": "fallback",
+   "cached": true,
+   "warning": null
+  }
+ },
+ {
+  "expected": "stress",
+  "point_id": "P130",
+  "place": "Akkar",
+  "lat": 34.4762,
+  "lon": 35.9869,
+  "crop": "wheat",
+  "irrigated": false,
+  "response": {
+   "point": {
+    "point_id": "P130",
+    "name": "P130",
+    "district": "Akkar",
+    "district_code": "LB51",
+    "distance_km": 0.0
+   },
+   "forecast": {
+    "target_month": "2026-10",
+    "level": "stress",
+    "z_score": -0.64,
+    "ndvi_pred": 0.342,
+    "ndvi_normal": 0.382,
+    "drivers": [
+     {
+      "feature": "greenness_now",
+      "label": "Greenness this month",
+      "value": 0.285,
+      "normal": 0.368,
+      "value_text": "0.28",
+      "normal_text": "normal for September here: 0.37",
+      "direction": "negative",
+      "toward": "pushes toward stress",
+      "strength": "strong",
+      "strength_text": "strong effect"
+     },
+     {
+      "feature": "rain_6m",
+      "label": "Rain over the last 6 months",
+      "value": 163.6,
+      "normal": 52.8,
+      "value_text": "164 mm",
+      "normal_text": "normal for these 6 months here: 53 mm",
+      "direction": "positive",
+      "toward": "pushes toward normal",
+      "strength": "moderate",
+      "strength_text": "moderate effect"
+     },
+     {
+      "feature": "rain_month",
+      "label": "Rain this month",
+      "value": 59.4,
+      "normal": 10.4,
+      "value_text": "59 mm",
+      "normal_text": "normal for September here: 10 mm",
+      "direction": "positive",
+      "toward": "pushes toward normal",
+      "strength": "small",
+      "strength_text": "small effect"
+     }
+    ]
+   },
+   "similar_seasons": {
+    "stressed": 2,
+    "total": 5,
+    "items": [
+     {
+      "month": "2023-06",
+      "distance": 5.661,
+      "point_id": "P030",
+      "next_level": "stress",
+      "temp_anomaly": -0.68,
+      "rain_3m_anomaly": 3.66
+     },
+     {
+      "month": "2023-12",
+      "distance": 6.756,
+      "point_id": "P030",
+      "next_level": "stress",
+      "temp_anomaly": 2.42,
+      "rain_3m_anomaly": 1.495
+     },
+     {
+      "month": "2018-08",
+      "distance": 6.829,
+      "point_id": "P015",
+      "next_level": "normal",
+      "temp_anomaly": -0.76,
+      "rain_3m_anomaly": 3.144
+     },
+     {
+      "month": "2008-09",
+      "distance": 7.244,
+      "point_id": "P011",
+      "next_level": "normal",
+      "temp_anomaly": -0.2,
+      "rain_3m_anomaly": 2.344
+     },
+     {
+      "month": "2013-09",
+      "distance": 7.323,
+      "point_id": "P016",
+      "next_level": "watch",
+      "temp_anomaly": -1.58,
+      "rain_3m_anomaly": 1.151
+     }
+    ]
+   },
+   "recommendation": {
+    "why": [
+     "Greenness this month: 0.28 (normal for September here: 0.37) - pushes toward stress (strong effect)",
+     "Rain over the last 6 months: 164 mm (normal for these 6 months here: 53 mm) - pushes toward normal (moderate effect)",
+     "Rain this month: 59 mm (normal for September here: 10 mm) - pushes toward normal (small effect)"
+    ],
+    "level": "stress",
+    "actions": [
+     {
+      "action": "Give one supplementary irrigation at heading if water is available",
+      "reason": "Crop guidance for wheat at the stress level"
+     },
+     {
+      "action": "Delay nitrogen until rain returns",
+      "reason": "Crop guidance for wheat at the stress level"
+     },
+     {
+      "action": "If stress comes before sowing consider delaying sowing or a drought-tolerant variety",
+      "reason": "Crop guidance for wheat at the stress level"
+     }
+    ],
+    "summary": "Vegetation is expected to be under drought stress next month.",
+    "evidence": "2 of 5 similar past seasons in this district turned into stress the next month (3 of 5 watch or stress).",
+    "confidence": "medium",
+    "disclaimer": "Decision support only. Please confirm with a local agronomist before acting."
+   },
+   "source": "fallback",
+   "cached": true,
+   "warning": null
+  }
+ },
+ {
+  "expected": "watch",
+  "point_id": "P219",
+  "place": "Saida",
+  "lat": 33.446,
+  "lon": 35.3106,
+  "crop": "citrus",
+  "irrigated": false,
+  "response": {
+   "point": {
+    "point_id": "P219",
+    "name": "P219",
+    "district": "Saida",
+    "district_code": "LB61",
+    "distance_km": 0.0
+   },
+   "forecast": {
+    "target_month": "2026-10",
+    "level": "watch",
+    "z_score": -0.33,
+    "ndvi_pred": 0.394,
+    "ndvi_normal": 0.409,
+    "drivers": [
+     {
+      "feature": "greenness_now",
+      "label": "Greenness this month",
+      "value": 0.352,
+      "normal": 0.385,
+      "value_text": "0.35",
+      "normal_text": "normal for September here: 0.39",
+      "direction": "negative",
+      "toward": "pushes toward stress",
+      "strength": "strong",
+      "strength_text": "strong effect"
+     },
+     {
+      "feature": "rain_month",
+      "label": "Rain this month",
+      "value": 19.2,
+      "normal": 5.7,
+      "value_text": "19 mm",
+      "normal_text": "normal for September here: 6 mm",
+      "direction": "positive",
+      "toward": "pushes toward normal",
+      "strength": "small",
+      "strength_text": "small effect"
+     },
+     {
+      "feature": "rain_3m",
+      "label": "Rain over the last 3 months",
+      "value": 26.3,
+      "normal": 9.3,
+      "value_text": "26 mm",
+      "normal_text": "normal for these 3 months here: 9 mm",
+      "direction": "positive",
+      "toward": "pushes toward normal",
+      "strength": "small",
+      "strength_text": "small effect"
+     }
+    ]
+   },
+   "similar_seasons": {
+    "stressed": 2,
+    "total": 5,
+    "items": [
+     {
+      "month": "2006-08",
+      "distance": 1.731,
+      "point_id": "P230",
+      "next_level": "stress",
+      "temp_anomaly": -0.65,
+      "rain_3m_anomaly": 1.094
+     },
+     {
+      "month": "2007-07",
+      "distance": 2.049,
+      "point_id": "P214",
+      "next_level": "stress",
+      "temp_anomaly": 0.47,
+      "rain_3m_anomaly": 1.153
+     },
+     {
+      "month": "2009-09",
+      "distance": 2.279,
+      "point_id": "P230",
+      "next_level": "normal",
+      "temp_anomaly": -0.57,
+      "rain_3m_anomaly": 1.56
+     },
+     {
+      "month": "2018-08",
+      "distance": 2.452,
+      "point_id": "P211",
+      "next_level": "watch",
+      "temp_anomaly": -0.79,
+      "rain_3m_anomaly": 1.206
+     },
+     {
+      "month": "2006-09",
+      "distance": 2.521,
+      "point_id": "P240",
+      "next_level": "normal",
+      "temp_anomaly": 0.03,
+      "rain_3m_anomaly": 1.02
+     }
+    ]
+   },
+   "recommendation": {
+    "why": [
+     "Greenness this month: 0.35 (normal for September here: 0.39) - pushes toward stress (strong effect)",
+     "Rain this month: 19 mm (normal for September here: 6 mm) - pushes toward normal (small effect)",
+     "Rain over the last 3 months: 26 mm (normal for these 3 months here: 9 mm) - pushes toward normal (small effect)"
+    ],
+    "level": "watch",
+    "actions": [
+     {
+      "action": "Check irrigation schedule and soil moisture",
+      "reason": "Crop guidance for citrus at the watch level"
+     }
+    ],
+    "summary": "Vegetation may fall below normal next month; keep a close watch.",
+    "evidence": "2 of 5 similar past seasons in this district turned into stress the next month (3 of 5 watch or stress).",
+    "confidence": "high",
+    "disclaimer": "Decision support only. Please confirm with a local agronomist before acting."
+   },
+   "source": "fallback",
+   "cached": true,
+   "warning": null
+  }
+ },
+ {
+  "expected": "watch",
+  "point_id": "P241",
+  "place": "Sour",
+  "lat": 33.2881,
+  "lon": 35.2521,
+  "crop": "citrus",
+  "irrigated": true,
+  "response": {
+   "point": {
+    "point_id": "P241",
+    "name": "P241",
+    "district": "Sour",
+    "district_code": "LB63",
+    "distance_km": 0.0
+   },
+   "forecast": {
+    "target_month": "2026-10",
+    "level": "watch",
+    "z_score": -0.51,
+    "ndvi_pred": 0.617,
+    "ndvi_normal": 0.647,
+    "drivers": [
+     {
+      "feature": "greenness_now",
+      "label": "Greenness this month",
+      "value": 0.549,
+      "normal": 0.634,
+      "value_text": "0.55",
+      "normal_text": "normal for September here: 0.63",
+      "direction": "negative",
+      "toward": "pushes toward stress",
+      "strength": "strong",
+      "strength_text": "strong effect"
+     },
+     {
+      "feature": "rain_month",
+      "label": "Rain this month",
+      "value": 19.2,
+      "normal": 5.7,
+      "value_text": "19 mm",
+      "normal_text": "normal for September here: 6 mm",
+      "direction": "positive",
+      "toward": "pushes toward normal",
+      "strength": "small",
+      "strength_text": "small effect"
+     },
+     {
+      "feature": "rain_3m",
+      "label": "Rain over the last 3 months",
+      "value": 26.3,
+      "normal": 9.3,
+      "value_text": "26 mm",
+      "normal_text": "normal for these 3 months here: 9 mm",
+      "direction": "positive",
+      "toward": "pushes toward normal",
+      "strength": "small",
+      "strength_text": "small effect"
+     }
+    ]
+   },
+   "similar_seasons": {
+    "stressed": 2,
+    "total": 5,
+    "items": [
+     {
+      "month": "2006-08",
+      "distance": 1.601,
+      "point_id": "P238",
+      "next_level": "normal",
+      "temp_anomaly": -0.7,
+      "rain_3m_anomaly": 1.537
+     },
+     {
+      "month": "2006-10",
+      "distance": 3.062,
+      "point_id": "P233",
+      "next_level": "normal",
+      "temp_anomaly": -0.64,
+      "rain_3m_anomaly": 1.834
+     },
+     {
+      "month": "2006-09",
+      "distance": 3.14,
+      "point_id": "P243",
+      "next_level": "stress",
+      "temp_anomaly": -0.05,
+      "rain_3m_anomaly": 1.667
+     },
+     {
+      "month": "2009-09",
+      "distance": 3.267,
+      "point_id": "P236",
+      "next_level": "normal",
+      "temp_anomaly": -0.57,
+      "rain_3m_anomaly": 1.56
+     },
+     {
+      "month": "2018-08",
+      "distance": 3.285,
+      "point_id": "P236",
+      "next_level": "stress",
+      "temp_anomaly": 0.02,
+      "rain_3m_anomaly": 1.362
+     }
+    ]
+   },
+   "recommendation": {
+    "why": [
+     "Greenness this month: 0.55 (normal for September here: 0.63) - pushes toward stress (strong effect)",
+     "Rain this month: 19 mm (normal for September here: 6 mm) - pushes toward normal (small effect)",
+     "Rain over the last 3 months: 26 mm (normal for these 3 months here: 9 mm) - pushes toward normal (small effect)"
+    ],
+    "level": "watch",
+    "actions": [
+     {
+      "action": "Check irrigation schedule and soil moisture",
+      "reason": "Crop guidance for citrus at the watch level"
+     },
+     {
+      "action": "Check for irrigation system problems since irrigated citrus should not show stress",
+      "reason": "You said the field is irrigated"
+     }
+    ],
+    "summary": "Vegetation may fall below normal next month; keep a close watch.",
+    "evidence": "2 of 5 similar past seasons in this district turned into stress the next month (2 of 5 watch or stress).",
+    "confidence": "medium",
+    "disclaimer": "Decision support only. Please confirm with a local agronomist before acting."
+   },
+   "source": "fallback",
+   "cached": true,
+   "warning": null
+  }
+ },
+ {
+  "expected": "watch",
+  "point_id": "P012",
+  "place": "Akkar",
+  "lat": 34.4974,
+  "lon": 35.9945,
+  "crop": "wheat",
+  "irrigated": false,
+  "response": {
+   "point": {
+    "point_id": "P012",
+    "name": "P012",
+    "district": "Akkar",
+    "district_code": "LB51",
+    "distance_km": 0.0
+   },
+   "forecast": {
+    "target_month": "2026-10",
+    "level": "watch",
+    "z_score": -0.35,
+    "ndvi_pred": 0.315,
+    "ndvi_normal": 0.335,
+    "drivers": [
+     {
+      "feature": "greenness_now",
+      "label": "Greenness this month",
+      "value": 0.241,
+      "normal": 0.292,
+      "value_text": "0.24",
+      "normal_text": "normal for September here: 0.29",
+      "direction": "negative",
+      "toward": "pushes toward stress",
+      "strength": "strong",
+      "strength_text": "strong effect"
+     },
+     {
+      "feature": "rain_month",
+      "label": "Rain this month",
+      "value": 59.4,
+      "normal": 10.4,
+      "value_text": "59 mm",
+      "normal_text": "normal for September here: 10 mm",
+      "direction": "positive",
+      "toward": "pushes toward normal",
+      "strength": "moderate",
+      "strength_text": "moderate effect"
+     },
+     {
+      "feature": "rain_6m",
+      "label": "Rain over the last 6 months",
+      "value": 163.6,
+      "normal": 52.8,
+      "value_text": "164 mm",
+      "normal_text": "normal for these 6 months here: 53 mm",
+      "direction": "positive",
+      "toward": "pushes toward normal",
+      "strength": "moderate",
+      "strength_text": "moderate effect"
+     }
+    ]
+   },
+   "similar_seasons": {
+    "stressed": 1,
+    "total": 5,
+    "items": [
+     {
+      "month": "2023-06",
+      "distance": 5.639,
+      "point_id": "P002",
+      "next_level": "normal",
+      "temp_anomaly": -0.68,
+      "rain_3m_anomaly": 3.66
+     },
+     {
+      "month": "2023-12",
+      "distance": 6.514,
+      "point_id": "P011",
+      "next_level": "watch",
+      "temp_anomaly": 2.42,
+      "rain_3m_anomaly": 1.495
+     },
+     {
+      "month": "2018-08",
+      "distance": 6.716,
+      "point_id": "P022",
+      "next_level": "normal",
+      "temp_anomaly": -0.76,
+      "rain_3m_anomaly": 3.144
+     },
+     {
+      "month": "2008-09",
+      "distance": 6.865,
+      "point_id": "P011",
+      "next_level": "normal",
+      "temp_anomaly": -0.2,
+      "rain_3m_anomaly": 2.344
+     },
+     {
+      "month": "2024-01",
+      "distance": 7.252,
+      "point_id": "P030",
+      "next_level": "stress",
+      "temp_anomaly": 1.9,
+      "rain_3m_anomaly": 1.33
+     }
+    ]
+   },
+   "recommendation": {
+    "why": [
+     "Greenness this month: 0.24 (normal for September here: 0.29) - pushes toward stress (strong effect)",
+     "Rain this month: 59 mm (normal for September here: 10 mm) - pushes toward normal (moderate effect)",
+     "Rain over the last 6 months: 164 mm (normal for these 6 months here: 53 mm) - pushes toward normal (moderate effect)"
+    ],
+    "level": "watch",
+    "actions": [
+     {
+      "action": "Monitor soil moisture weekly and delay nitrogen top-dressing until there is good rain",
+      "reason": "Crop guidance for wheat at the watch level"
+     }
+    ],
+    "summary": "Vegetation may fall below normal next month; keep a close watch.",
+    "evidence": "1 of 5 similar past seasons in this district turned into stress the next month (2 of 5 watch or stress).",
+    "confidence": "medium",
+    "disclaimer": "Decision support only. Please confirm with a local agronomist before acting."
+   },
+   "source": "fallback",
+   "cached": true,
+   "warning": null
+  }
+ },
+ {
+  "expected": "watch",
+  "point_id": "P278",
+  "place": "Bent Jbeil",
+  "lat": 33.12,
+  "lon": 35.47,
+  "crop": "olives",
+  "irrigated": false,
+  "response": {
+   "point": {
+    "point_id": "P278",
+    "name": "P278",
+    "district": "Bent Jbeil",
+    "district_code": "LB41",
+    "distance_km": 0.0
+   },
+   "forecast": {
+    "target_month": "2026-10",
+    "level": "watch",
+    "z_score": -0.46,
+    "ndvi_pred": 0.242,
+    "ndvi_normal": 0.251,
+    "drivers": [
+     {
+      "feature": "greenness_now",
+      "label": "Greenness this month",
+      "value": 0.248,
+      "normal": 0.257,
+      "value_text": "0.25",
+      "normal_text": "normal for September here: 0.26",
+      "direction": "negative",
+      "toward": "pushes toward stress",
+      "strength": "moderate",
+      "strength_text": "moderate effect"
+     },
+     {
+      "feature": "rain_3m",
+      "label": "Rain over the last 3 months",
+      "value": 0.0,
+      "normal": 2.7,
+      "value_text": "0 mm",
+      "normal_text": "normal for these 3 months here: 3 mm",
+      "direction": "negative",
+      "toward": "pushes toward stress",
+      "strength": "small",
+      "strength_text": "small effect"
+     }
+    ]
+   },
+   "similar_seasons": {
+    "stressed": 1,
+    "total": 5,
+    "items": [
+     {
+      "month": "2007-09",
+      "distance": 0.682,
+      "point_id": "P277",
+      "next_level": "normal",
+      "temp_anomaly": -0.2,
+      "rain_3m_anomaly": -0.414
+     },
+     {
+      "month": "2012-10",
+      "distance": 0.98,
+      "point_id": "P279",
+      "next_level": "normal",
+      "temp_anomaly": 0.86,
+      "rain_3m_anomaly": -0.232
+     },
+     {
+      "month": "2025-08",
+      "distance": 1.012,
+      "point_id": "P282",
+      "next_level": "normal",
+      "temp_anomaly": 1.0,
+      "rain_3m_anomaly": -0.292
+     },
+     {
+      "month": "2016-08",
+      "distance": 1.012,
+      "point_id": "P281",
+      "next_level": "normal",
+      "temp_anomaly": 0.2,
+      "rain_3m_anomaly": -0.292
+     },
+     {
+      "month": "2022-08",
+      "distance": 1.017,
+      "point_id": "P281",
+      "next_level": "stress",
+      "temp_anomaly": 0.58,
+      "rain_3m_anomaly": -0.172
+     }
+    ]
+   },
+   "recommendation": {
+    "why": [
+     "Greenness this month: 0.25 (normal for September here: 0.26) - pushes toward stress (moderate effect)",
+     "Rain over the last 3 months: 0 mm (normal for these 3 months here: 3 mm) - pushes toward stress (small effect)",
+     "The forecast month falls in the sensitive period of olives (Apr-Jun and Sep-Oct)."
+    ],
+    "level": "watch",
+    "actions": [
+     {
+      "action": "Avoid heavy pruning and delay fertilizer until rain",
+      "reason": "Crop guidance for olives at the watch level"
+     }
+    ],
+    "summary": "Vegetation may fall below normal next month; keep a close watch.",
+    "evidence": "1 of 5 similar past seasons in this district turned into stress the next month (1 of 5 watch or stress).",
+    "confidence": "medium",
+    "disclaimer": "Decision support only. Please confirm with a local agronomist before acting."
+   },
+   "source": "fallback",
+   "cached": true,
+   "warning": null
+  }
+ },
+ {
+  "expected": "watch",
+  "point_id": "P106",
+  "place": "Rachaya",
+  "lat": 33.5962,
+  "lon": 35.8645,
+  "crop": "fruit trees",
+  "irrigated": false,
+  "response": {
+   "point": {
+    "point_id": "P106",
+    "name": "P106",
+    "district": "Rachaya",
+    "district_code": "LB23",
+    "distance_km": 0.0
+   },
+   "forecast": {
+    "target_month": "2026-10",
+    "level": "watch",
+    "z_score": -0.23,
+    "ndvi_pred": 0.213,
+    "ndvi_normal": 0.218,
+    "drivers": [
+     {
+      "feature": "greenness_now",
+      "label": "Greenness this month",
+      "value": 0.217,
+      "normal": 0.23,
+      "value_text": "0.22",
+      "normal_text": "normal for September here: 0.23",
+      "direction": "negative",
+      "toward": "pushes toward stress",
+      "strength": "moderate",
+      "strength_text": "moderate effect"
+     },
+     {
+      "feature": "rain_6m",
+      "label": "Rain over the last 6 months",
+      "value": 51.4,
+      "normal": 34.7,
+      "value_text": "51 mm",
+      "normal_text": "normal for these 6 months here: 35 mm",
+      "direction": "positive",
+      "toward": "pushes toward normal",
+      "strength": "small",
+      "strength_text": "small effect"
+     }
+    ]
+   },
+   "similar_seasons": {
+    "stressed": 0,
+    "total": 5,
+    "items": [
+     {
+      "month": "2006-08",
+      "distance": 1.205,
+      "point_id": "P116",
+      "next_level": "normal",
+      "temp_anomaly": -0.17,
+      "rain_3m_anomaly": 0.632
+     },
+     {
+      "month": "2009-10",
+      "distance": 1.285,
+      "point_id": "P099",
+      "next_level": "normal",
+      "temp_anomaly": 1.82,
+      "rain_3m_anomaly": 1.029
+     },
+     {
+      "month": "2007-07",
+      "distance": 1.46,
+      "point_id": "P124",
+      "next_level": "normal",
+      "temp_anomaly": 0.47,
+      "rain_3m_anomaly": 1.153
+     },
+     {
+      "month": "2018-08",
+      "distance": 1.763,
+      "point_id": "P116",
+      "next_level": "watch",
+      "temp_anomaly": -0.79,
+      "rain_3m_anomaly": 1.206
+     },
+     {
+      "month": "2022-08",
+      "distance": 1.857,
+      "point_id": "P124",
+      "next_level": "watch",
+      "temp_anomaly": 0.74,
+      "rain_3m_anomaly": 0.484
+     }
+    ]
+   },
+   "recommendation": {
+    "why": [
+     "Greenness this month: 0.22 (normal for September here: 0.23) - pushes toward stress (moderate effect)",
+     "Rain over the last 6 months: 51 mm (normal for these 6 months here: 35 mm) - pushes toward normal (small effect)"
+    ],
+    "level": "watch",
+    "actions": [
+     {
+      "action": "Remove weeds under trees and check young trees",
+      "reason": "Crop guidance for fruit trees at the watch level"
+     }
+    ],
+    "summary": "Vegetation may fall below normal next month; keep a close watch.",
+    "evidence": "0 of 5 similar past seasons in this district turned into stress the next month (2 of 5 watch or stress).",
+    "confidence": "medium",
+    "disclaimer": "Decision support only. Please confirm with a local agronomist before acting."
+   },
+   "source": "fallback",
+   "cached": true,
+   "warning": null
+  }
+ },
+ {
+  "expected": "normal",
+  "point_id": "P199",
+  "place": "Aley",
+  "lat": 33.8089,
+  "lon": 35.6513,
+  "crop": "grapes",
+  "irrigated": false,
+  "response": {
+   "point": {
+    "point_id": "P199",
+    "name": "P199",
+    "district": "Aley",
+    "district_code": "LB31",
+    "distance_km": 0.0
+   },
+   "forecast": {
+    "target_month": "2026-10",
+    "level": "normal",
+    "z_score": 2.47,
+    "ndvi_pred": 0.308,
+    "ndvi_normal": 0.247,
+    "drivers": [
+     {
+      "feature": "greenness_now",
+      "label": "Greenness this month",
+      "value": 0.296,
+      "normal": 0.228,
+      "value_text": "0.30",
+      "normal_text": "normal for September here: 0.23",
+      "direction": "positive",
+      "toward": "pushes toward normal",
+      "strength": "strong",
+      "strength_text": "strong effect"
+     },
+     {
+      "feature": "rain_month",
+      "label": "Rain this month",
+      "value": 51.6,
+      "normal": 6.1,
+      "value_text": "52 mm",
+      "normal_text": "normal for September here: 6 mm",
+      "direction": "positive",
+      "toward": "pushes toward normal",
+      "strength": "moderate",
+      "strength_text": "moderate effect"
+     },
+     {
+      "feature": "rain_6m",
+      "label": "Rain over the last 6 months",
+      "value": 148.8,
+      "normal": 41.7,
+      "value_text": "149 mm",
+      "normal_text": "normal for these 6 months here: 42 mm",
+      "direction": "positive",
+      "toward": "pushes toward normal",
+      "strength": "small",
+      "strength_text": "small effect"
+     }
+    ]
+   },
+   "similar_seasons": {
+    "stressed": 0,
+    "total": 5,
+    "items": [
+     {
+      "month": "2023-06",
+      "distance": 8.125,
+      "point_id": "P200",
+      "next_level": "normal",
+      "temp_anomaly": -0.42,
+      "rain_3m_anomaly": 3.862
+     },
+     {
+      "month": "2009-09",
+      "distance": 10.124,
+      "point_id": "P200",
+      "next_level": "normal",
+      "temp_anomaly": -1.39,
+      "rain_3m_anomaly": 2.619
+     },
+     {
+      "month": "2018-08",
+      "distance": 10.433,
+      "point_id": "P196",
+      "next_level": "normal",
+      "temp_anomaly": -0.56,
+      "rain_3m_anomaly": 3.153
+     },
+     {
+      "month": "2011-09",
+      "distance": 10.439,
+      "point_id": "P198",
+      "next_level": "normal",
+      "temp_anomaly": -0.4,
+      "rain_3m_anomaly": 1.702
+     },
+     {
+      "month": "2023-12",
+      "distance": 10.909,
+      "point_id": "P197",
+      "next_level": "normal",
+      "temp_anomaly": 2.26,
+      "rain_3m_anomaly": 1.353
+     }
+    ]
+   },
+   "recommendation": {
+    "why": [
+     "Greenness this month: 0.30 (normal for September here: 0.23) - pushes toward normal (strong effect)",
+     "Rain this month: 52 mm (normal for September here: 6 mm) - pushes toward normal (moderate effect)",
+     "Rain over the last 6 months: 149 mm (normal for these 6 months here: 42 mm) - pushes toward normal (small effect)"
+    ],
+    "level": "normal",
+    "actions": [
+     {
+      "action": "Keep monitoring the crop and soil moisture as usual",
+      "reason": "The forecast is normal, so only light monitoring is needed"
+     }
+    ],
+    "summary": "Vegetation is expected to stay close to normal next month.",
+    "evidence": "0 of 5 similar past seasons in this district turned into stress the next month (0 of 5 watch or stress).",
+    "confidence": "high",
+    "disclaimer": "Decision support only. Please confirm with a local agronomist before acting."
+   },
+   "source": "fallback",
+   "cached": true,
+   "warning": null
+  }
+ },
+ {
+  "expected": "normal",
+  "point_id": "P153",
+  "place": "El Koura",
+  "lat": 34.3244,
+  "lon": 35.794,
+  "crop": "olives",
+  "irrigated": false,
+  "response": {
+   "point": {
+    "point_id": "P153",
+    "name": "P153",
+    "district": "El Koura",
+    "district_code": "LB54",
+    "distance_km": 0.0
+   },
+   "forecast": {
+    "target_month": "2026-10",
+    "level": "normal",
+    "z_score": 1.1,
+    "ndvi_pred": 0.444,
+    "ndvi_normal": 0.367,
+    "drivers": [
+     {
+      "feature": "greenness_now",
+      "label": "Greenness this month",
+      "value": 0.406,
+      "normal": 0.314,
+      "value_text": "0.41",
+      "normal_text": "normal for September here: 0.31",
+      "direction": "positive",
+      "toward": "pushes toward normal",
+      "strength": "strong",
+      "strength_text": "strong effect"
+     },
+     {
+      "feature": "rain_month",
+      "label": "Rain this month",
+      "value": 55.5,
+      "normal": 12.4,
+      "value_text": "56 mm",
+      "normal_text": "normal for September here: 12 mm",
+      "direction": "positive",
+      "toward": "pushes toward normal",
+      "strength": "moderate",
+      "strength_text": "moderate effect"
+     },
+     {
+      "feature": "rain_6m",
+      "label": "Rain over the last 6 months",
+      "value": 165.1,
+      "normal": 57.5,
+      "value_text": "165 mm",
+      "normal_text": "normal for these 6 months here: 58 mm",
+      "direction": "positive",
+      "toward": "pushes toward normal",
+      "strength": "small",
+      "strength_text": "small effect"
+     }
+    ]
+   },
+   "similar_seasons": {
+    "stressed": 0,
+    "total": 5,
+    "items": [
+     {
+      "month": "2011-09",
+      "distance": 5.31,
+      "point_id": "P150",
+      "next_level": "normal",
+      "temp_anomaly": -0.25,
+      "rain_3m_anomaly": 1.576
+     },
+     {
+      "month": "2009-09",
+      "distance": 6.136,
+      "point_id": "P152",
+      "next_level": "normal",
+      "temp_anomaly": -0.78,
+      "rain_3m_anomaly": 1.975
+     },
+     {
+      "month": "2006-10",
+      "distance": 6.465,
+      "point_id": "P155",
+      "next_level": "normal",
+      "temp_anomaly": -0.51,
+      "rain_3m_anomaly": 1.57
+     },
+     {
+      "month": "2011-07",
+      "distance": 6.896,
+      "point_id": "P150",
+      "next_level": "normal",
+      "temp_anomaly": -0.28,
+      "rain_3m_anomaly": 0.649
+     },
+     {
+      "month": "2012-11",
+      "distance": 6.984,
+      "point_id": "P137",
+      "next_level": "normal",
+      "temp_anomaly": 0.37,
+      "rain_3m_anomaly": 0.916
+     }
+    ]
+   },
+   "recommendation": {
+    "why": [
+     "Greenness this month: 0.41 (normal for September here: 0.31) - pushes toward normal (strong effect)",
+     "Rain this month: 56 mm (normal for September here: 12 mm) - pushes toward normal (moderate effect)",
+     "Rain over the last 6 months: 165 mm (normal for these 6 months here: 58 mm) - pushes toward normal (small effect)"
+    ],
+    "level": "normal",
+    "actions": [
+     {
+      "action": "Keep monitoring the crop and soil moisture as usual",
+      "reason": "The forecast is normal, so only light monitoring is needed"
+     }
+    ],
+    "summary": "Vegetation is expected to stay close to normal next month.",
+    "evidence": "0 of 5 similar past seasons in this district turned into stress the next month (0 of 5 watch or stress).",
+    "confidence": "high",
+    "disclaimer": "Decision support only. Please confirm with a local agronomist before acting."
+   },
+   "source": "fallback",
+   "cached": true,
+   "warning": null
+  }
+ },
+ {
+  "expected": "normal",
+  "point_id": "P007",
+  "place": "Akkar",
+  "lat": 34.57,
+  "lon": 36.26,
+  "crop": "apples",
+  "irrigated": false,
+  "response": {
+   "point": {
+    "point_id": "P007",
+    "name": "P007",
+    "district": "Akkar",
+    "district_code": "LB51",
+    "distance_km": 0.0
+   },
+   "forecast": {
+    "target_month": "2026-10",
+    "level": "normal",
+    "z_score": 0.93,
+    "ndvi_pred": 0.672,
+    "ndvi_normal": 0.621,
+    "drivers": [
+     {
+      "feature": "greenness_now",
+      "label": "Greenness this month",
+      "value": 0.687,
+      "normal": 0.59,
+      "value_text": "0.69",
+      "normal_text": "normal for September here: 0.59",
+      "direction": "positive",
+      "toward": "pushes toward normal",
+      "strength": "strong",
+      "strength_text": "strong effect"
+     },
+     {
+      "feature": "rain_month",
+      "label": "Rain this month",
+      "value": 59.4,
+      "normal": 10.4,
+      "value_text": "59 mm",
+      "normal_text": "normal for September here: 10 mm",
+      "direction": "positive",
+      "toward": "pushes toward normal",
+      "strength": "small",
+      "strength_text": "small effect"
+     },
+     {
+      "feature": "rain_3m",
+      "label": "Rain over the last 3 months",
+      "value": 75.2,
+      "normal": 12.7,
+      "value_text": "75 mm",
+      "normal_text": "normal for these 3 months here: 13 mm",
+      "direction": "positive",
+      "toward": "pushes toward normal",
+      "strength": "small",
+      "strength_text": "small effect"
+     }
+    ]
+   },
+   "similar_seasons": {
+    "stressed": 0,
+    "total": 5,
+    "items": [
+     {
+      "month": "2023-06",
+      "distance": 5.393,
+      "point_id": "P007",
+      "next_level": "normal",
+      "temp_anomaly": -0.68,
+      "rain_3m_anomaly": 3.66
+     },
+     {
+      "month": "2023-12",
+      "distance": 6.404,
+      "point_id": "P027",
+      "next_level": "normal",
+      "temp_anomaly": 2.42,
+      "rain_3m_anomaly": 1.495
+     },
+     {
+      "month": "2011-09",
+      "distance": 6.48,
+      "point_id": "P002",
+      "next_level": "normal",
+      "temp_anomaly": -0.64,
+      "rain_3m_anomaly": 1.364
+     },
+     {
+      "month": "2018-08",
+      "distance": 6.753,
+      "point_id": "P007",
+      "next_level": "normal",
+      "temp_anomaly": -0.76,
+      "rain_3m_anomaly": 3.144
+     },
+     {
+      "month": "2008-09",
+      "distance": 6.852,
+      "point_id": "P017",
+      "next_level": "normal",
+      "temp_anomaly": -0.2,
+      "rain_3m_anomaly": 2.344
+     }
+    ]
+   },
+   "recommendation": {
+    "why": [
+     "Greenness this month: 0.69 (normal for September here: 0.59) - pushes toward normal (strong effect)",
+     "Rain this month: 59 mm (normal for September here: 10 mm) - pushes toward normal (small effect)",
+     "Rain over the last 3 months: 75 mm (normal for these 3 months here: 13 mm) - pushes toward normal (small effect)"
+    ],
+    "level": "normal",
+    "actions": [
+     {
+      "action": "Keep monitoring the crop and soil moisture as usual",
+      "reason": "The forecast is normal, so only light monitoring is needed"
+     }
+    ],
+    "summary": "Vegetation is expected to stay close to normal next month.",
+    "evidence": "0 of 5 similar past seasons in this district turned into stress the next month (0 of 5 watch or stress).",
+    "confidence": "high",
+    "disclaimer": "Decision support only. Please confirm with a local agronomist before acting."
+   },
+   "source": "fallback",
+   "cached": true,
+   "warning": null
+  }
+ },
+ {
+  "expected": "normal",
+  "point_id": "P226",
+  "place": "Jezzine",
+  "lat": 33.5564,
+  "lon": 35.5239,
+  "crop": "fruit trees",
+  "irrigated": false,
+  "response": {
+   "point": {
+    "point_id": "P226",
+    "name": "P226",
+    "district": "Jezzine",
+    "district_code": "LB62",
+    "distance_km": 0.0
+   },
+   "forecast": {
+    "target_month": "2026-10",
+    "level": "normal",
+    "z_score": 3.12,
+    "ndvi_pred": 0.499,
+    "ndvi_normal": 0.397,
+    "drivers": [
+     {
+      "feature": "temperature",
+      "label": "Temperature this month",
+      "value": 23.4,
+      "normal": 23.0,
+      "value_text": "23.4 °C",
+      "normal_text": "normal for September here: 23.0 °C",
+      "direction": "negative",
+      "toward": "pushes toward stress",
+      "strength": "small",
+      "strength_text": "small effect"
+     },
+     {
+      "feature": "greenness_now",
+      "label": "Greenness this month",
+      "value": 0.585,
+      "normal": 0.367,
+      "value_text": "0.58",
+      "normal_text": "normal for September here: 0.37",
+      "direction": "positive",
+      "toward": "pushes toward normal",
+      "strength": "strong",
+      "strength_text": "strong effect"
+     },
+     {
+      "feature": "rain_3m",
+      "label": "Rain over the last 3 months",
+      "value": 9.1,
+      "normal": 3.7,
+      "value_text": "9 mm",
+      "normal_text": "normal for these 3 months here: 4 mm",
+      "direction": "positive",
+      "toward": "pushes toward normal",
+      "strength": "small",
+      "strength_text": "small effect"
+     }
+    ]
+   },
+   "similar_seasons": {
+    "stressed": 0,
+    "total": 5,
+    "items": [
+     {
+      "month": "2024-11",
+      "distance": 7.863,
+      "point_id": "P226",
+      "next_level": "normal",
+      "temp_anomaly": -0.39,
+      "rain_3m_anomaly": -0.611
+     },
+     {
+      "month": "2024-09",
+      "distance": 8.912,
+      "point_id": "P221",
+      "next_level": "normal",
+      "temp_anomaly": 0.04,
+      "rain_3m_anomaly": -0.262
+     },
+     {
+      "month": "2023-09",
+      "distance": 9.049,
+      "point_id": "P226",
+      "next_level": "normal",
+      "temp_anomaly": 1.16,
+      "rain_3m_anomaly": -0.682
+     },
+     {
+      "month": "2025-09",
+      "distance": 9.397,
+      "point_id": "P226",
+      "next_level": "normal",
+      "temp_anomaly": 0.16,
+      "rain_3m_anomaly": -0.682
+     },
+     {
+      "month": "2024-05",
+      "distance": 9.896,
+      "point_id": "P228",
+      "next_level": "normal",
+      "temp_anomaly": 0.03,
+      "rain_3m_anomaly": -0.626
+     }
+    ]
+   },
+   "recommendation": {
+    "why": [
+     "Temperature this month: 23.4 °C (normal for September here: 23.0 °C) - pushes toward stress (small effect)",
+     "Greenness this month: 0.58 (normal for September here: 0.37) - pushes toward normal (strong effect)",
+     "Rain over the last 3 months: 9 mm (normal for these 3 months here: 4 mm) - pushes toward normal (small effect)"
+    ],
+    "level": "normal",
+    "actions": [
+     {
+      "action": "Keep monitoring the crop and soil moisture as usual",
+      "reason": "The forecast is normal, so only light monitoring is needed"
+     }
+    ],
+    "summary": "Vegetation is expected to stay close to normal next month.",
+    "evidence": "0 of 5 similar past seasons in this district turned into stress the next month (0 of 5 watch or stress).",
+    "confidence": "high",
+    "disclaimer": "Decision support only. Please confirm with a local agronomist before acting."
+   },
+   "source": "fallback",
+   "cached": true,
+   "warning": null
+  }
+ },
+ {
+  "expected": "normal",
+  "point_id": "P073",
+  "place": "Baalbek",
+  "lat": 34.0188,
+  "lon": 36.2454,
+  "crop": "potatoes",
+  "irrigated": true,
+  "response": {
+   "point": {
+    "point_id": "P073",
+    "name": "P073",
+    "district": "Baalbek",
+    "district_code": "LB21",
+    "distance_km": 0.0
+   },
+   "forecast": {
+    "target_month": "2026-10",
+    "level": "normal",
+    "z_score": 1.91,
+    "ndvi_pred": 0.184,
+    "ndvi_normal": 0.145,
+    "drivers": [
+     {
+      "feature": "greenness_now",
+      "label": "Greenness this month",
+      "value": 0.178,
+      "normal": 0.141,
+      "value_text": "0.18",
+      "normal_text": "normal for September here: 0.14",
+      "direction": "positive",
+      "toward": "pushes toward normal",
+      "strength": "strong",
+      "strength_text": "strong effect"
+     },
+     {
+      "feature": "rain_month",
+      "label": "Rain this month",
+      "value": 42.3,
+      "normal": 4.4,
+      "value_text": "42 mm",
+      "normal_text": "normal for September here: 4 mm",
+      "direction": "positive",
+      "toward": "pushes toward normal",
+      "strength": "moderate",
+      "strength_text": "moderate effect"
+     },
+     {
+      "feature": "rain_6m",
+      "label": "Rain over the last 6 months",
+      "value": 129.9,
+      "normal": 36.7,
+      "value_text": "130 mm",
+      "normal_text": "normal for these 6 months here: 37 mm",
+      "direction": "positive",
+      "toward": "pushes toward normal",
+      "strength": "small",
+      "strength_text": "small effect"
+     }
+    ]
+   },
+   "similar_seasons": {
+    "stressed": 0,
+    "total": 5,
+    "items": [
+     {
+      "month": "2023-06",
+      "distance": 8.564,
+      "point_id": "P075",
+      "next_level": "normal",
+      "temp_anomaly": -0.94,
+      "rain_3m_anomaly": 3.54
+     },
+     {
+      "month": "2023-12",
+      "distance": 9.765,
+      "point_id": "P093",
+      "next_level": "normal",
+      "temp_anomaly": 2.24,
+      "rain_3m_anomaly": 2.012
+     },
+     {
+      "month": "2018-08",
+      "distance": 10.226,
+      "point_id": "P063",
+      "next_level": "normal",
+      "temp_anomaly": -0.56,
+      "rain_3m_anomaly": 2.793
+     },
+     {
+      "month": "2024-01",
+      "distance": 10.329,
+      "point_id": "P055",
+      "next_level": "normal",
+      "temp_anomaly": 1.95,
+      "rain_3m_anomaly": 1.708
+     },
+     {
+      "month": "2008-09",
+      "distance": 10.812,
+      "point_id": "P070",
+      "next_level": "normal",
+      "temp_anomaly": -0.2,
+      "rain_3m_anomaly": 2.344
+     }
+    ]
+   },
+   "recommendation": {
+    "why": [
+     "Greenness this month: 0.18 (normal for September here: 0.14) - pushes toward normal (strong effect)",
+     "Rain this month: 42 mm (normal for September here: 4 mm) - pushes toward normal (moderate effect)",
+     "Rain over the last 6 months: 130 mm (normal for these 6 months here: 37 mm) - pushes toward normal (small effect)"
+    ],
+    "level": "normal",
+    "actions": [
+     {
+      "action": "Keep monitoring the crop and soil moisture as usual",
+      "reason": "The forecast is normal, so only light monitoring is needed"
+     },
+     {
+      "action": "Check for irrigation system problems or water shortage since irrigated potatoes should not show stress",
+      "reason": "You said the field is irrigated"
+     }
+    ],
+    "summary": "Vegetation is expected to stay close to normal next month.",
+    "evidence": "0 of 5 similar past seasons in this district turned into stress the next month (0 of 5 watch or stress).",
+    "confidence": "high",
+    "disclaimer": "Decision support only. Please confirm with a local agronomist before acting."
+   },
+   "source": "fallback",
+   "cached": true,
+   "warning": null
+  }
+ }
+]
