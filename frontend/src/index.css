@@ -1,7 +1,16 @@
+/* =====================================================================================
+   index.css - THE WEBSITE'S STYLES.
+
+   Most styling is written directly in the pages with Tailwind classes, for example
+   className="text-2xl font-bold"  (big bold text). The custom colours (brand, ink,
+   stress, watch...) are defined in tailwind.config.js.
+   Below are a few reusable classes we made ourselves: .card, .btn-primary, .input ...
+   ===================================================================================== */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* Page background: light grey-green with two soft colour glows at the top. */
 html, body, #root { min-height: 100%; }
 body {
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans Arabic", Tahoma, sans-serif;
@@ -11,13 +20,17 @@ body {
     radial-gradient(900px 380px at -10% 0%, rgba(200,129,26,0.06), transparent 60%),
     #F4F6F1;
 }
+
+/* Our reusable classes (each one is a short name for several Tailwind classes). */
 @layer components {
-  .card { @apply bg-white rounded-2xl shadow-card border border-black/5 p-5; }
-  .card-title { @apply flex items-center gap-2 font-semibold text-ink mb-3; }
+  .card { @apply bg-white rounded-2xl shadow-card border border-black/5 p-5; }           /* white box */
+  .card-title { @apply flex items-center gap-2 font-semibold text-ink mb-3; }            /* box title with icon */
   .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 font-semibold transition; }
-  .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 font-semibold transition bg-brand text-white hover:bg-brand-dark disabled:opacity-50; }
-  .btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 font-semibold transition border border-black/10 bg-white hover:bg-brand-light; }
-  .input { @apply mt-1 w-full rounded-xl border border-black/10 bg-white px-3 py-2 outline-none focus:border-brand focus:ring-2 focus:ring-brand/20; }
-  .label { @apply block text-sm font-medium text-black/70; }
+  .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 font-semibold transition bg-brand text-white hover:bg-brand-dark disabled:opacity-50; }   /* green button */
+  .btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 font-semibold transition border border-black/10 bg-white hover:bg-brand-light; }      /* white button */
+  .input { @apply mt-1 w-full rounded-xl border border-black/10 bg-white px-3 py-2 outline-none focus:border-brand focus:ring-2 focus:ring-brand/20; }   /* text box / list */
+  .label { @apply block text-sm font-medium text-black/70; }                             /* text above an input */
 }
+
+/* Maps use the same font as the rest of the page. */
 .leaflet-container { font-family: inherit; }

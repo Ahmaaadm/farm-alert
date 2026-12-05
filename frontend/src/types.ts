@@ -1,7 +1,15 @@
-// All API response types (mirror backend/app/routes/*).
+// =====================================================================================
+// types.ts - THE SHAPE OF THE DATA the server sends (no code runs here).
+//
+// TypeScript uses these descriptions to check our code: for example, if a page reads
+// forecast.z_scor (typo), the build fails instead of the website showing nothing.
+// They mirror the answers of the back end (backend/app/routes/*).
+// =====================================================================================
 
+// The 3 levels of a forecast.
 export type Level = "normal" | "watch" | "stress";
 
+// GET /meta - general info: forecast months and the crop list.
 export interface Meta {
   latest_target_month: string;
   available_months: string[];
@@ -9,6 +17,8 @@ export interface Meta {
   model_version: string;
 }
 
+// ---------------------------------------------------------------- national map
+// One district on the national map (GET /map).
 export interface DistrictMapItem {
   code: string;
   name: string;
@@ -20,12 +30,15 @@ export interface DistrictMapItem {
   mean_rain_3m_anomaly: number | null;
 }
 
+// GET /map?month=2026-10 - all districts + national numbers for one month.
 export interface MapResponse {
   target_month: string;
   districts: DistrictMapItem[];
   national: { n_points: number; pct_stress: number; pct_watch: number; top_districts: string[] };
 }
 
+// ---------------------------------------------------------------- district page
+// One month of a district: average greenness (NDVI) and rain, with their normals.
 export interface DistrictHistory {
   month: string;
   ndvi_mean: number | null;
@@ -34,6 +47,7 @@ export interface DistrictHistory {
   rain_normal: number | null;
 }
 
+// One monitored point inside a district, with its forecast.
 export interface DistrictPoint {
   point_id: string;
   name: string;
@@ -45,6 +59,7 @@ export interface DistrictPoint {
   ndvi_normal: number | null;
 }
 
+// GET /districts/LB44 - everything shown on the district page.
 export interface DistrictResponse {
   code: string;
   name: string;
@@ -56,6 +71,8 @@ export interface DistrictResponse {
 }
 
 /** One reason of the forecast. "Why" always has 2 toward stress + 1 toward normal. */
+// ---------------------------------------------------------------- farm check
+// One reason in the "Why" section (e.g. greenness this month vs. normal).
 export interface Driver {
   feature: string;
   label: string;
@@ -69,6 +86,7 @@ export interface Driver {
   strength_text: string;
 }
 
+// One similar past season (the "Evidence" chips).
 export interface Neighbour {
   point_id: string;
   month: string;
@@ -78,6 +96,7 @@ export interface Neighbour {
   distance: number;
 }
 
+// A monitored point (one of the 287 places the model follows).
 export interface PointInfo {
   point_id: string;
   name: string;
@@ -88,6 +107,7 @@ export interface PointInfo {
   assumed_main_crop: string | null;
 }
 
+// GET /points/P253 - history + forecast of one point (the chart under the result).
 export interface PointResponse {
   point: PointInfo;
   history: { month: string; ndvi: number | null; ndvi_normal: number | null; ndvi_interpolated: boolean;
@@ -100,6 +120,7 @@ export interface PointResponse {
   similar_seasons: { stressed_count: number; watch_or_stress_count: number; neighbours: Neighbour[] } | null;
 }
 
+// The advice: from the AI, or from the crop rules when the AI is not available.
 export interface Recommendation {
   level: Level;
   summary: string;
@@ -110,6 +131,7 @@ export interface Recommendation {
   disclaimer: string;
 }
 
+// What "Analyze" sends to POST /recommend.
 export interface RecommendRequest {
   lat: number;
   lon: number;
@@ -118,6 +140,7 @@ export interface RecommendRequest {
   lang: "en" | "ar";
 }
 
+// What POST /recommend answers: the full result card.
 export interface RecommendResponse {
   point: { point_id: string; name: string; district: string; district_code: string; distance_km: number };
   forecast: { target_month: string; level: Level; z_score: number; ndvi_pred: number; ndvi_normal: number;
@@ -129,47 +152,21 @@ export interface RecommendResponse {
   warning: string | null;
 }
 
-export interface LevelScores {
-  accuracy: number;
-  stress_precision: number;
-  stress_recall: number;
-  stress_f1: number;
-  risk_precision: number;
-  risk_recall: number;
-  risk_f1: number;
-  stress_missed_as_normal: number;
-  confusion_matrix: { labels_rows_actual_cols_predicted: Level[]; matrix: number[][] };
-}
-
-export interface Metrics {
-  model_version: string;
-  trained_at: string;
-  features: string[];
-  split_years: { train: number[]; validation: number[]; test: number[] };
-  level_rule: { actual: { watch_z: number; stress_z: number }; forecast_learned: { watch_z: number; stress_z: number } };
-  test_rows: number;
-  test_period: string[];
-  regression: Record<string, { MAE: number; R2: number }>;
-  levels: Record<string, LevelScores>;
-  lead_time_backtest: { definition: string; n_stress_months: number; pct_warned_watch_or_stress: number;
-                        pct_warned_stress: number };
-  knn_reliability: { overall_pct_stress: number;
-                     by_stressed_count: Record<string, { n: number | null; pct_stress_next_month: number | null }> };
-  feature_importance: { feature: string; label: string; mean_abs_shap: number; context: boolean }[];
-}
-
 // ---------------------------------------------------------------- accounts and farms
+// A logged-in user.
 export interface User {
   id: number;
   name: string;
   email: string;
 }
 
+// The answer of login / register: the token + the user.
 export interface AuthResponse {
   token: string;
   user: User;
 }
 
+// What the user types to save a farm.
 export interface FarmInput {
   name: string;
   lat: number;
@@ -178,6 +175,7 @@ export interface FarmInput {
   irrigated: boolean;
 }
 
+// A saved farm, with its nearest point and current forecast (GET /farms).
 export interface Farm extends FarmInput {
   id: number;
   point: { point_id: string; district: string; distance_km: number };
@@ -186,6 +184,7 @@ export interface Farm extends FarmInput {
 }
 
 // ---------------------------------------------------------------- history
+// One past check in the history list (GET /history).
 export interface HistoryItem {
   id: number;
   created_at: string;           // ISO date-time
@@ -202,6 +201,7 @@ export interface HistoryItem {
   source: "llm" | "fallback" | null;
 }
 
+// One past check with its full saved result (GET /history/3).
 export interface HistoryDetail extends HistoryItem {
   result: RecommendResponse;
 }

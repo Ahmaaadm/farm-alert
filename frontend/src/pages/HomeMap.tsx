@@ -1,3 +1,14 @@
+// =====================================================================================
+// HomeMap.tsx - THE HOME PAGE: NATIONAL MAP   (address: /)
+//
+// From top to bottom:
+//   1. title + the "Forecast for" month list (latest month by default)
+//   2. 4 numbers: % of points in stress, in watch, normal, and districts at risk
+//   3. the map of districts (click one to open it) + the ranking list on the right
+//      (districts sorted from most stressed to least)
+//
+// Server requests: GET /meta (list of months) and GET /map?month=... (the levels).
+// =====================================================================================
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useNavigate } from "react-router-dom";
@@ -11,10 +22,12 @@ import { ErrorBox, Loading } from "../components/Status";
 import { formatMonth, LEVEL_COLOR } from "../levels";
 import type { DistrictMapItem } from "../types";
 
-/** One row of the ranking: name, a stacked bar of the levels, and the district level. */
+/** One row of the ranking: name, number of points, level, and a bar split into red/orange/green. */
 function DistrictRow({ d }: { d: DistrictMapItem }) {
   const { t } = useTranslation();
-  const s = d.pct_stress ?? 0, w = d.pct_watch ?? 0, n = d.pct_normal ?? 0;
+  const stress = d.pct_stress ?? 0;
+  const watch = d.pct_watch ?? 0;
+  const normal = d.pct_normal ?? 0;
   return (
     <Link to={`/district/${d.code}`} className="block rounded-xl px-3 py-2.5 hover:bg-brand-light transition">
       <div className="flex items-center gap-2">
@@ -22,36 +35,49 @@ function DistrictRow({ d }: { d: DistrictMapItem }) {
         <span className="text-xs text-black/50">{d.n_points} {t("home.points")}</span>
         <LevelBadge level={d.level} />
       </div>
+      {/* the bar: each part is as wide as its percentage */}
       <div className="mt-1.5 flex h-2 overflow-hidden rounded-full bg-black/5" dir="ltr"
-           title={`${t("level.stress")} ${s}% · ${t("level.watch")} ${w}% · ${t("level.normal")} ${n}%`}>
-        <div style={{ width: `${s}%`, background: LEVEL_COLOR.stress }} />
-        <div style={{ width: `${w}%`, background: LEVEL_COLOR.watch }} />
-        <div style={{ width: `${n}%`, background: LEVEL_COLOR.normal, opacity: 0.55 }} />
+           title={`${t("level.stress")} ${stress}% · ${t("level.watch")} ${watch}% · ${t("level.normal")} ${normal}%`}>
+        <div style={{ width: `${stress}%`, background: LEVEL_COLOR.stress }} />
+        <div style={{ width: `${watch}%`, background: LEVEL_COLOR.watch }} />
+        <div style={{ width: `${normal}%`, background: LEVEL_COLOR.normal, opacity: 0.55 }} />
       </div>
     </Link>
   );
 }
 
+/** Most stressed districts first; when equal, the one with more "watch" first. */
+function sortByRisk(districts: DistrictMapItem[]): DistrictMapItem[] {
+  return [...districts].sort((a, b) =>
+    (b.pct_stress ?? 0) - (a.pct_stress ?? 0) || (b.pct_watch ?? 0) - (a.pct_watch ?? 0));
+}
+
 export default function HomeMap() {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
+
+  // The chosen month. Until the user picks one, we show the latest month.
   const meta = useQuery({ queryKey: ["meta"], queryFn: getMeta });
   const [month, setMonth] = useState<string | undefined>();
   const selected = month ?? meta.data?.latest_target_month;
+
+  // The levels of every district for that month.
   const map = useQuery({ queryKey: ["map", selected], queryFn: () => getMap(selected), enabled: !!selected });
 
   if (meta.isError) return <ErrorBox error={meta.error} />;
   if (meta.isLoading || !meta.data) return <Loading />;
-  const months = [...meta.data.available_months].reverse();
-  const withData = (map.data?.districts ?? []).filter((d) => d.n_points > 0);
-  const ranked = [...withData].sort((a, b) => (b.pct_stress ?? 0) - (a.pct_stress ?? 0) || (b.pct_watch ?? 0) - (a.pct_watch ?? 0));
+
+  const months = [...meta.data.available_months].reverse();               // newest month first in the list
+  const withData = (map.data?.districts ?? []).filter((d) => d.n_points > 0);   // districts with monitored points
+  const ranked = sortByRisk(withData);
   const atRisk = withData.filter((d) => d.level === "watch" || d.level === "stress").length;
-  const nat = map.data?.national;
+  const nat = map.data?.national;                                          // numbers for all of Lebanon
+  // % normal = what is left after stress and watch (1 decimal, never below 0)
   const pctNormal = nat ? Math.max(0, Math.round((100 - nat.pct_stress - nat.pct_watch) * 10) / 10) : 0;
 
   return (
     <div className="space-y-5">
-      {/* ---------- title + month */}
+      {/* ---------- 1. title + month */}
       <div className="flex flex-wrap items-end gap-4">
         <div className="me-auto">
           <h1 className="text-2xl lg:text-3xl font-bold text-ink">{t("home.title")}</h1>
@@ -69,7 +95,7 @@ export default function HomeMap() {
       {map.isLoading && <Loading />}
       {map.data && nat && (
         <>
-          {/* ---------- headline numbers */}
+          {/* ---------- 2. the 4 numbers */}
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <StatCard label={t("home.pctStress")} value={`${nat.pct_stress}%`} icon="alert" color={LEVEL_COLOR.stress}
                       hint={`${nat.n_points} ${t("home.points")}`} />
@@ -79,10 +105,11 @@ export default function HomeMap() {
                       hint={nat.top_districts.join(" · ") || t("home.none")} />
           </div>
 
-          {/* ---------- map + ranking */}
+          {/* ---------- 3. map (left) + ranking (right) */}
           <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_380px]">
             <div className="card !p-3">
               <DistrictMap districts={map.data.districts} onSelect={(code) => navigate(`/district/${code}`)} height={620} />
+              {/* legend under the map */}
               <div className="flex flex-wrap items-center gap-2 text-sm px-2 pt-3">
                 <LevelBadge level="normal" /><LevelBadge level="watch" /><LevelBadge level="stress" /><LevelBadge level={null} />
                 <span className="ms-auto inline-flex items-center gap-1 text-black/55"><Icon name="arrow" size={14} />{t("home.clickHint")}</span>
