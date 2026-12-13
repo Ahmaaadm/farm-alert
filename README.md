@@ -56,15 +56,35 @@ Full evaluation, honest limits and every experiment tried: [README_ML.md](README
 
 ```
 ml/            machine-learning pipeline (clean -> districts -> features -> train -> predict -> kNN -> evaluate -> database)
-backend/       Flask API, accounts, AI advisor (services/agent.py, llm.py, rules.py)
+backend/       Flask API (see below: settings, database, models, routes/, services/ai/)
 frontend/      React + TypeScript website (pages/, components/, i18n/ en + ar)
 db/schema.sql  PostgreSQL tables
 start.py       one command to set up and run everything (start-windows.bat: double-click version)
 artifacts/     the trained model (the pipeline adds its other outputs here)
 data/raw/      input data (NASA MODIS NDVI, NASA POWER weather, district boundaries, crop rules)
-tests/         54 automated tests (pytest); frontend tests with Vitest
+tests/         65 automated tests (pytest); frontend tests with Vitest
 reports/       evaluation charts
 docs/          guides (PDF), demo examples, screenshots and the scripts that build them
+```
+
+### The back end
+
+```
+backend/wsgi.py               starting point: flask --app backend.wsgi run --port 5000
+backend/app/__init__.py       builds the app and connects the pieces below
+backend/app/settings.py       every setting, read from .env (database address, AI key and model...)
+backend/app/database.py       the connection to PostgreSQL (one session per request)
+backend/app/models.py         the 13 database tables as Python classes (SQLAlchemy)
+backend/app/schemas.py        what each request must look like (pydantic)
+backend/app/errors.py         the API's errors and their HTTP codes
+backend/app/routes/           one file per part of the website (map, districts, points, auth,
+                              recommend, farms, history, ask, metrics)
+backend/app/services/         the work behind the routes: forecasts, accounts, location, reasons
+backend/app/services/live_forecast.py   runs the trained LightGBM + kNN for one farm, live
+backend/app/services/ai/      everything that uses AI: provider (the model), farm_advice
+                              ("Check my farm"), fallback (crop rules), questions ("Get advice")
+backend/notebooks/            1_lightgbm.ipynb and 2_knn.ipynb: each model step by step
+                              (load, clean, split, train, results). Only read files.
 ```
 
 ## Documentation
@@ -110,6 +130,11 @@ The tables are created automatically by step 4 (`ml/load_db.py` runs `db/schema.
 The front end runs on port **5180** (not Vite's default 5173), so it does not clash with other
 projects. If you change it, also change `CORS_ORIGIN` in `.env`.
 
+**Website only:** the `frontend/` folder also runs on its own, without the back end
+(`npm install && npm run dev`). It then uses the data saved in `frontend/public/data/`.
+See [frontend/README.md](frontend/README.md). After retraining, refresh that data with
+`python -m backend.export_frontend_data` while the back end is running.
+
 **Monthly update:** add the new NDVI/weather rows to `data/raw/` (weather: `python -m ml.fetch_weather`), then
 `python -m ml.run_pipeline --skip-train`. Retrain (without `--skip-train`) once a year.
 
@@ -129,8 +154,9 @@ crop rule) to the AI model. The provider is set in `.env`:
 |---|---|
 | `LLM_PROVIDER=openai` (default) | uses `OPENAI_API_KEY`; model `LLM_MODEL`, default `gpt-5.4-mini` |
 | `LLM_PROVIDER=anthropic` | uses `ANTHROPIC_API_KEY`; model `LLM_MODEL`, default `claude-sonnet-5-5` |
+| Google Gemini (free tier) | `LLM_PROVIDER=openai`, the Gemini key in `OPENAI_API_KEY`, `OPENAI_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/`, `LLM_MODEL=gemini-3.5-flash` |
 
-Both providers sit behind the same small interface (`backend/app/services/llm.py`), so the
+All providers sit behind the same small interface (`backend/app/services/ai/provider.py`), so the
 guardrails below are identical. The answer is checked:
 
 1. it must be valid JSON in the agreed schema;
@@ -153,12 +179,13 @@ enabled (`fallbacks: "default"`).
 | `GET /api/map?month=YYYY-MM` | every district's level and shares, national summary |
 | `GET /api/districts/<code>` | 60-month NDVI and rain history, level trend, points |
 | `GET /api/points/nearest?lat=..&lon=..` | nearest monitored point (400 outside Lebanon) |
-| `GET /api/points/<point_id>` | point info, 24-month history, forecast, drivers, similar seasons |
-| `POST /api/recommend` 🔒 | forecast + AI (or fallback) recommendation |
+| `GET /api/points/<point_id>` | point info, 24-month history, and a live forecast: LightGBM + reasons, kNN similar seasons |
+| `POST /api/recommend` 🔒 | live forecast (the API runs LightGBM and kNN for the farm's point) + AI (or fallback) advice |
 | `POST /api/auth/register`, `POST /api/auth/login` | create an account / log in, returns a token |
 | `GET /api/auth/me` 🔒 | the logged-in user |
 | `GET/POST /api/farms`, `PUT/DELETE /api/farms/<id>` 🔒 | the user's saved farms, each with its latest forecast |
 | `GET /api/history`, `GET/DELETE /api/history/<id>`, `DELETE /api/history` 🔒 | the user's past farm checks, each with the exact saved answer |
+| `GET /api/ask`, `POST /api/ask` 🔒 | "Get advice": a short farming question answered by the AI (off-topic questions get no answer; 20 new questions per user per day; repeated questions reuse the saved answer) |
 | `GET /api/model/metrics` | test-year evaluation of the current model |
 
 🔒 = needs `Authorization: Bearer <token>` (401 otherwise).

@@ -163,7 +163,7 @@ p("<b>The two machine-learning models</b> (both are ML; the project specificatio
 table([["Model", "Its job", "Its question"], ["LightGBM", "The forecast", "What will the greenness be next month?"],
        ["kNN (k-Nearest Neighbours)", "The evidence", "When did this place look like this before, and what happened next?"]],
       [4 * cm, 3.2 * cm, W - 7.2 * cm])
-p("The <b>AI assistant</b> (OpenAI) is <b>not</b> a third ML model: it predicts nothing. It only reads the results of "
+p("The <b>AI assistant</b> (Google Gemini) is <b>not</b> a third ML model: it predicts nothing. It only reads the results of "
   "the two models and writes them as clear advice.")
 add(PageBreak())
 
@@ -205,15 +205,15 @@ p("You run one command: <font face='Courier'>python -m ml.run_pipeline</font>. I
   "predicts next month for <b>all 287 points at once</b>, finds the similar seasons, tests itself, and saves everything in "
   "the database. You do this when new monthly data arrives (about once a month).")
 p("Phase B - every time someone uses the website (online)", H2)
-flow([("User clicks", "farm on map"), ("Back end", "find nearest point"), ("Database", "read ready forecast"),
+flow([("User clicks", "farm on map"), ("Back end", "find nearest point"), ("LightGBM + kNN", "run live for\nthat point"),
       ("AI advisor", "write advice"), ("Website", "show result")])
-box("<b>The machine learning does NOT run when someone clicks.</b> The forecast is already in the database, like a "
-    "weather service that prints the monthly forecast in advance. A click only looks up the forecast for the nearest "
-    "point and asks the AI to write the advice. This is why pages are fast, and why the map, the district page and the "
-    "farm check always show the same numbers.")
-p("Why is this enough? The satellite and weather data change only once a month. Running the model again on every click "
-  "would give exactly the same answer. (The only on-demand use of the model is the 'what if?' tester for your own "
-  "experiments: <font face='Courier'>python -m ml.test_case</font>.)")
+box("<b>When someone checks a farm, the back end runs the two models for that farm.</b> The trained LightGBM and the "
+    "kNN search indexes are loaded once when the server starts. For a check, the server reads the nearest point's months "
+    "from the database, builds its features with the same code as the pipeline, then LightGBM predicts and kNN searches "
+    "(about 40 milliseconds). The map and district pages show the forecasts the pipeline saved for all 287 points.")
+p("Live and saved forecasts are always identical: a trained model gives the same answer for the same data, and the "
+  "satellite and weather data change only once a month. A test checks this for all 287 points. (For your own 'what if?' "
+  "experiments there is also <font face='Courier'>python -m ml.test_case</font>.)")
 add(PageBreak())
 
 # =========================================================== 4
@@ -334,25 +334,25 @@ add(PageBreak())
 # =========================================================== 8
 p("8. What happens when someone clicks 'Analyze'", H1)
 flow([("1 Logged in?", "else: log in /\nregister"), ("2 Check input", "numbers, crop"), ("3 Inside Lebanon?", "else: error"),
-      ("4 Nearest point", "of the 287"), ("5 Read forecast", "from database")], height=78)
-flow([("6 Evidence", "kNN + crop rule"), ("7 Cache?", "same question\nbefore -> reuse"), ("8 Ask the AI", "only facts,\n20 s limit"),
+      ("4 Nearest point", "of the 287"), ("5 LightGBM", "forecast, live")], height=78)
+flow([("6 kNN", "similar seasons,\nlive + crop rule"), ("7 Cache?", "same question\nbefore -> reuse"), ("8 Ask the AI", "only facts,\n20 s limit"),
       ("9 Check answer", "3 guardrails"), ("10 Reply", "save + show")], height=78)
 table([["Step", "What happens"],
        ["1. Logged in?", "Testing a farm needs a free account. Without a valid login token the server refuses (error 401)."],
        ["2. Check the input", "Latitude and longitude are numbers, the crop exists, irrigated is yes or no."],
        ["3. Inside Lebanon?", "If the location is outside Lebanon, the answer is an error message."],
        ["4. Nearest point", "The closest of the 287 monitored points. If it is more than 15 km away, a warning is added."],
-       ["5. Read the forecast", "The ready prediction for that point: level, z-score, greenness, reasons. No ML runs here."],
-       ["6. Read the evidence", "The 5 similar past seasons (kNN) and the crop's rule row."],
+       ["5. Run LightGBM", "The model predicts next month for that point: greenness, z-score, level, and the reasons."],
+       ["6. Run kNN", "The search finds the 5 most similar past seasons; the crop's rule row is read."],
        ["7. Cache", "If the same question was asked before, the saved answer is returned at once (no AI cost)."],
-       ["8. Ask the AI", "A small package of facts + fixed instructions is sent to OpenAI (limit 20 seconds)."],
+       ["8. Ask the AI", "A small package of facts + fixed instructions is sent to the AI, Gemini (limit 20 seconds)."],
        ["9. Check the answer", "Three guardrails (section 9). If rejected: one retry; then the rule-based fallback."],
        ["10. Reply", "The answer is saved (cache) and shown on the page."]], [3.6 * cm, W - 3.6 * cm])
 add(PageBreak())
 
 # =========================================================== 9
 p("9. The AI advisor", H1)
-p("The AI (an OpenAI language model, by default <font face='Courier'>gpt-5.4-mini</font>) receives the facts package and "
+p("The AI (Google's language model <font face='Courier'>gemini-3.5-flash</font>; OpenAI models also work) receives the facts package and "
   "writes a one-sentence summary, the reasons, the evidence, up to 3 actions with reasons, a confidence level and a "
   "disclaimer, in English or Arabic.")
 box("<b>The rule:</b> the ML models decide the risk; the AI only explains it and suggests actions from the crop rules. "
@@ -363,11 +363,12 @@ table([["Check", "Why"], ["1. The answer must be valid JSON in the agreed format
        ["3. Every number it writes must appear in the facts", "Stops invented doses, dates or percentages."]],
       [7 * cm, W - 7 * cm])
 p("The fallback: the app always answers", H2)
-p("If the AI's answer fails the checks twice, takes longer than 20 seconds, or there is no OpenAI key, a <b>rule-based "
+p("If the AI's answer fails the checks twice, takes longer than 20 seconds, or there is no AI key, a <b>rule-based "
   "fallback</b> builds the same kind of answer from the crop rules (for example, the 'action if stress' for olives). The "
   "page then shows a small note: 'The AI assistant was not available'. So the app works even offline.")
-p("To switch on the real AI, put your key in the <font face='Courier'>.env</font> file: "
-  "<font face='Courier'>OPENAI_API_KEY=sk-...</font>")
+p("To switch on the real AI, put your Gemini key in the <font face='Courier'>.env</font> file: "
+  "<font face='Courier'>OPENAI_API_KEY</font>, with <font face='Courier'>OPENAI_BASE_URL</font> and "
+  "<font face='Courier'>LLM_MODEL</font> as shown in <font face='Courier'>.env.example</font>.")
 add(PageBreak())
 
 # =========================================================== 10
@@ -458,7 +459,7 @@ table([["Word", "Simple meaning"],
        ["Database", "Where all results, accounts and farms are stored (PostgreSQL)."],
        ["Token", "A signed 'ticket' the website gets after login and sends with each request (valid 7 days)."],
        ["Password hash", "A one-way scrambled form of the password; the real password is never stored."],
-       ["LLM / AI advisor", "A language model (OpenAI) that writes the advice from the facts."],
+       ["LLM / AI advisor", "A language model (Gemini) that writes the advice from the facts."],
        ["Guardrail / Fallback", "An automatic check that rejects a bad AI answer / the rule-based answer used instead."]],
       [4.2 * cm, W - 4.2 * cm])
 add(PageBreak())

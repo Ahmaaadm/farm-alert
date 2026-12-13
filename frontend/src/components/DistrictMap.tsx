@@ -1,13 +1,7 @@
-// =====================================================================================
-// DistrictMap.tsx - THE NATIONAL MAP on the home page.
-//
-// Each district is coloured by its level (green / orange / red, grey = no points).
-// Moving the mouse over a district shows a small box (tooltip) with its numbers;
-// clicking it opens the district page.
-//
-// The district shapes come from public/lebanon_districts.geojson; the levels come from
-// the server. Both use the same district code (e.g. "LB44") to be matched together.
-// =====================================================================================
+// The big map on the home page. Each district is coloured by its level
+// (grey = no monitored points there). Hover a district to see its numbers, click to open it.
+// The district shapes are in public/lebanon_districts.geojson, so they work without the server.
+// Only the street background behind them comes from OpenStreetMap (that part needs internet).
 import { useEffect, useMemo, useState } from "react";
 import { GeoJSON, MapContainer, TileLayer } from "react-leaflet";
 import type { Feature, FeatureCollection } from "geojson";

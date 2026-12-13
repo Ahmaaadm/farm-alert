@@ -1,9 +1,6 @@
-// =====================================================================================
-// tailwind.config.js - THE WEBSITE'S COLOURS AND SHADOWS.
-// The names below can be used in any className, e.g. "bg-brand" (green background),
-// "text-stress" (red text), "shadow-card" (soft shadow), "max-w-page" (page width).
-// Change a colour here and it changes everywhere on the website.
-// =====================================================================================
+// The website's colours, shadows and page width.
+// You can use these names in any class, like "bg-brand" (green) or "text-stress" (red).
+// Change a colour here and it changes everywhere.
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ["./index.html", "./src/**/*.{ts,tsx}"],   // files where Tailwind looks for class names

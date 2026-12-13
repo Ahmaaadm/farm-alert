@@ -1,19 +1,18 @@
-// =====================================================================================
-// App.tsx - THE LIST OF PAGES (which address shows which page).
+// Which address shows which page.
 //
-//   Address              Page file                 Who can open it
-//   /                    pages/HomeMap.tsx         everyone   (national map)
-//   /district/LB44       pages/DistrictPage.tsx    everyone   (one district)
-//   /check               pages/CheckFarm.tsx       everyone   (the Analyze button needs login)
-//   /login, /register    pages/AuthPage.tsx        everyone
-//   /farms               pages/MyFarms.tsx         logged-in users only
-//   /history             pages/MyHistory.tsx       logged-in users only
+//   /                  HomeMap        the national map (everyone)
+//   /district/LB44     DistrictPage   one district (everyone)
+//   /check             CheckFarm      check a farm (anyone can look, Analyze needs login)
+//   /login, /register  AuthPage
+//   /farms             MyFarms        logged in only
+//   /history           MyHistory      logged in only
+//   /ask               AskAdvice      logged in only (short farming questions to the AI)
 //
-// Every page is shown inside <Layout> (components/Layout.tsx): the green top bar + footer.
-// =====================================================================================
+// All pages are shown inside Layout (the top bar and the footer).
 import { Route, Routes } from "react-router-dom";
 import RequireAuth from "./auth/RequireAuth";
 import Layout from "./components/Layout";
+import AskAdvice from "./pages/AskAdvice";
 import AuthPage from "./pages/AuthPage";
 import CheckFarm from "./pages/CheckFarm";
 import DistrictPage from "./pages/DistrictPage";
@@ -35,6 +34,7 @@ export default function App() {
         {/* logged-in only: <RequireAuth> sends other visitors to the login page */}
         <Route path="/farms" element={<RequireAuth><MyFarms /></RequireAuth>} />
         <Route path="/history" element={<RequireAuth><MyHistory /></RequireAuth>} />
+        <Route path="/ask" element={<RequireAuth><AskAdvice /></RequireAuth>} />
       </Route>
     </Routes>
   );

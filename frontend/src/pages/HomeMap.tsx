@@ -1,14 +1,6 @@
-// =====================================================================================
-// HomeMap.tsx - THE HOME PAGE: NATIONAL MAP   (address: /)
-//
-// From top to bottom:
-//   1. title + the "Forecast for" month list (latest month by default)
-//   2. 4 numbers: % of points in stress, in watch, normal, and districts at risk
-//   3. the map of districts (click one to open it) + the ranking list on the right
-//      (districts sorted from most stressed to least)
-//
-// Server requests: GET /meta (list of months) and GET /map?month=... (the levels).
-// =====================================================================================
+// Home page (/): the national map.
+// Pick a month, see 4 numbers for all of Lebanon, the district map, and on the right
+// the districts ranked from the most stressed to the least.
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useNavigate } from "react-router-dom";
@@ -22,7 +14,7 @@ import { ErrorBox, Loading } from "../components/Status";
 import { formatMonth, LEVEL_COLOR } from "../levels";
 import type { DistrictMapItem } from "../types";
 
-/** One row of the ranking: name, number of points, level, and a bar split into red/orange/green. */
+// One row of the ranking: name, number of points, level, and a bar split into red/orange/green.
 function DistrictRow({ d }: { d: DistrictMapItem }) {
   const { t } = useTranslation();
   const stress = d.pct_stress ?? 0;
@@ -46,7 +38,7 @@ function DistrictRow({ d }: { d: DistrictMapItem }) {
   );
 }
 
-/** Most stressed districts first; when equal, the one with more "watch" first. */
+// Most stressed districts first; when equal, the one with more "watch" first.
 function sortByRisk(districts: DistrictMapItem[]): DistrictMapItem[] {
   return [...districts].sort((a, b) =>
     (b.pct_stress ?? 0) - (a.pct_stress ?? 0) || (b.pct_watch ?? 0) - (a.pct_watch ?? 0));
@@ -77,7 +69,7 @@ export default function HomeMap() {
 
   return (
     <div className="space-y-5">
-      {/* ---------- 1. title + month */}
+      {/* title + month */}
       <div className="flex flex-wrap items-end gap-4">
         <div className="me-auto">
           <h1 className="text-2xl lg:text-3xl font-bold text-ink">{t("home.title")}</h1>
@@ -95,7 +87,7 @@ export default function HomeMap() {
       {map.isLoading && <Loading />}
       {map.data && nat && (
         <>
-          {/* ---------- 2. the 4 numbers */}
+          {/* the 4 numbers */}
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <StatCard label={t("home.pctStress")} value={`${nat.pct_stress}%`} icon="alert" color={LEVEL_COLOR.stress}
                       hint={`${nat.n_points} ${t("home.points")}`} />
@@ -105,7 +97,7 @@ export default function HomeMap() {
                       hint={nat.top_districts.join(" · ") || t("home.none")} />
           </div>
 
-          {/* ---------- 3. map (left) + ranking (right) */}
+          {/* map (left) + ranking (right) */}
           <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_380px]">
             <div className="card !p-3">
               <DistrictMap districts={map.data.districts} onSelect={(code) => navigate(`/district/${code}`)} height={620} />

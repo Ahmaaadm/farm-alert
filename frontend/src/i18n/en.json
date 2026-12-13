@@ -11,7 +11,8 @@
     "login": "Log in",
     "register": "Register",
     "logout": "Log out",
-    "history": "History"
+    "history": "History",
+    "ask": "Get advice"
   },
   "level": {
     "normal": "Normal",
@@ -218,5 +219,27 @@
     "confirmDelete": "Delete this check from your history?",
     "savedOn": "Saved on",
     "again": "Check again with the latest forecast"
+  },
+  "ask": {
+    "title": "Get advice",
+    "subtitle": "Ask a short question about your crops, water, soil or drought. The AI assistant answers in a few lines.",
+    "placeholder": "For example: when should I water my olive trees in summer?",
+    "ask": "Ask",
+    "asking": "Thinking...",
+    "left": "{{n}} of {{limit}} questions left today",
+    "rules": "Only questions about farming are answered. Keep it short: one question at a time.",
+    "examplesTitle": "Try one of these",
+    "examples": [
+      "How often should I water young olive trees in summer?",
+      "What does the Watch level mean for my farm?",
+      "How can I keep moisture in the soil during a dry month?"
+    ],
+    "empty": "No questions yet. Your questions and answers will appear here.",
+    "offTopic": "Sorry, I can only answer questions about farming, crops, water and drought.",
+    "saved": "saved answer",
+    "you": "You",
+    "assistant": "Farm Alert assistant",
+    "note": "This advice is general. For a forecast of your own field, use Check my farm.",
+    "offline": "Get advice needs the Farm Alert back end to be running, because the answers come from the AI."
   }
 }

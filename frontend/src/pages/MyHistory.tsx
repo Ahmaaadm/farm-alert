@@ -1,17 +1,6 @@
-// =====================================================================================
-// MyHistory.tsx - "HISTORY"   (address: /history, logged-in users only)
-//
-// Every farm check the user makes is saved with its full result (forecasts change each
-// month, so the user can see exactly what they were told and when).
-//
-// From top to bottom:
-//   1. title + "Clear history" button
-//   2. 4 numbers: number of checks, and how many were stress / watch / normal
-//   3. LEFT : the list of past checks (newest first); click one to see it
-//      RIGHT: the saved result of the selected check, with "Check again" and "Delete"
-//
-// Server requests: GET /history, GET /history/<id>, DELETE /history/<id>, DELETE /history.
-// =====================================================================================
+// "History" (/history), only when logged in.
+// Every check you make is saved with its full result, because forecasts change every month.
+// Left: the list of your checks. Right: the result of the one you clicked.
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
@@ -25,7 +14,7 @@ import { ErrorBox, Loading } from "../components/Status";
 import { formatMonth, LEVEL_COLOR, levelColor } from "../levels";
 import { checkLink } from "./MyFarms";
 
-/** A date and time like "12 Nov 2026, 14:05" in the page language. */
+// A date and time like "12 Nov 2026, 14:05" in the page language.
 function when(iso: string, lang: string): string {
   const locale = lang === "ar" ? "ar-LB" : "en-GB";
   return new Date(iso).toLocaleString(locale,
@@ -37,11 +26,11 @@ export default function MyHistory() {
   const lang = i18n.language;
   const queryClient = useQueryClient();
 
-  // ---------- the list of past checks
+  // the list of past checks
   const hist = useQuery({ queryKey: ["history"], queryFn: getHistory });
   const items = hist.data?.items ?? [];
 
-  // ---------- the selected check (the newest one until the user clicks another)
+  // the selected check (the newest one until the user clicks another)
   const [selected, setSelected] = useState<number | null>(null);
   const current = selected ?? items[0]?.id ?? null;
   const detail = useQuery({
@@ -50,7 +39,7 @@ export default function MyHistory() {
     enabled: current != null,
   });
 
-  // ---------- delete one check / clear all; then reload the list
+  // delete one check / clear all; then reload the list
   const reload = () => queryClient.invalidateQueries({ queryKey: ["history"] });
   const afterDelete = () => {
     setSelected(null);
@@ -70,7 +59,7 @@ export default function MyHistory() {
 
   return (
     <div className="space-y-5">
-      {/* ---------- 1. title + "Clear history" */}
+      {/* title + "Clear history" */}
       <div className="flex flex-wrap items-end gap-3">
         <div className="me-auto">
           <h1 className="text-2xl lg:text-3xl font-bold text-ink">{t("history.title")}</h1>
@@ -84,7 +73,7 @@ export default function MyHistory() {
         )}
       </div>
 
-      {/* ---------- 2. the 4 numbers */}
+      {/* the 4 numbers */}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label={t("history.total")} value={hist.data?.total ?? 0} icon="chart" color="#2a78d6"
                   hint={items[0] ? `${t("history.last")}: ${when(items[0].created_at, lang)}` : undefined} />
@@ -107,7 +96,7 @@ export default function MyHistory() {
 
       {items.length > 0 && (
         <div className="grid gap-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-          {/* ---------- 3a. LEFT: list of past checks (the selected one is highlighted) */}
+          {/* left: list of past checks (the selected one is highlighted) */}
           <section className="card !p-2 self-start">
             <ul className="divide-y divide-black/5">
               {items.map((it) => {
@@ -138,7 +127,7 @@ export default function MyHistory() {
             </ul>
           </section>
 
-          {/* ---------- 3b. RIGHT: the saved result of the selected check */}
+          {/* right: the saved result of the selected check */}
           <section className="space-y-3">
             {detail.isLoading && <Loading />}
             {detail.isError && <ErrorBox error={detail.error} />}

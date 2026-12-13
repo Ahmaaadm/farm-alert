@@ -1,10 +1,5 @@
-// =====================================================================================
-// NdviChart.tsx - THE GREENNESS (NDVI) LINE CHART (district page + under a farm result).
-//
-//   dark line         = the real greenness, month by month (from the satellite)
-//   grey dashed line  = the normal greenness for each month
-//   coloured dot      = the forecast for next month (in the colour of its level)
-// =====================================================================================
+// The greenness (NDVI) chart.
+// Dark line = real greenness, grey dashed line = normal, coloured dot = next month's forecast.
 import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { useTranslation } from "react-i18next";
 import { formatMonth, levelColor } from "../levels";

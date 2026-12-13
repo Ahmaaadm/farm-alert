@@ -139,3 +139,21 @@ CREATE TABLE IF NOT EXISTS checks (
 );
 
 CREATE INDEX IF NOT EXISTS checks_user_idx ON checks (user_id, created_at DESC);
+
+-- "Get advice" page: short farming questions and the AI's answers.
+-- qkey is the question in lower case without extra spaces, so the same question
+-- (from anyone) is answered from here instead of asking the AI again.
+CREATE TABLE IF NOT EXISTS questions (
+  id         BIGSERIAL PRIMARY KEY,
+  user_id    BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  question   TEXT NOT NULL,
+  qkey       TEXT NOT NULL,
+  lang       TEXT NOT NULL,
+  on_topic   BOOLEAN NOT NULL,
+  answer     TEXT,                 -- empty when the question was not about farming
+  from_ai    BOOLEAN NOT NULL,     -- false = reused a saved answer (free)
+  created_at TIMESTAMPTZ DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS questions_user_idx ON questions (user_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS questions_qkey_idx ON questions (qkey, lang);

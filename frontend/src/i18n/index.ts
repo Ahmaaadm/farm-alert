@@ -1,12 +1,6 @@
-// =====================================================================================
-// i18n/index.ts - ENGLISH / ARABIC.
-//
-// All visible texts are in en.json and ar.json (same keys, two languages).
-// In a page:   const { t } = useTranslation();   then   t("home.title")
-// shows the text of "home.title" in the current language.
-// Arabic also switches the whole page to right-to-left (RTL).
-// The chosen language is remembered in the browser.
-// =====================================================================================
+// English and Arabic.
+// All the texts are in en.json and ar.json. In a page, t("home.title") gives that text in
+// the current language. Arabic also flips the page to right-to-left.
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 import ar from "./ar.json";
@@ -35,7 +29,7 @@ i18n.use(initReactI18next).init({
   interpolation: { escapeValue: false },   // React already protects the texts
 });
 
-/** Tell the browser the language, and the direction: Arabic = right-to-left. */
+// Tell the browser the language, and the direction: Arabic = right-to-left.
 export function applyDirection(lang: string): void {
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";

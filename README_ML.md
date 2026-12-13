@@ -24,7 +24,6 @@ python -m ml.run_pipeline      # all steps, ending with loading PostgreSQL (see 
 python -m ml.run_pipeline --skip-train   # monthly update: reuse the saved model
 python -m ml.run_pipeline --no-db        # everything except the database
 python -m pytest -q            # unit tests
-python -m ml.predict_one P001  # print the live forecast for one point
 
 # Test your own "what if?" case (see ml/test_case.py for all options)
 python -m ml.test_case --point P001 --month 2026-04 --rain3 -70 --rain6 -50 --temp 2.5 --ndvi 0.30
@@ -430,8 +429,12 @@ P076 (Zahle) and P229 (Tyre).
 
 ## 5. Outputs: database and files
 
-`ml/load_db.py` (the last pipeline step) writes everything to PostgreSQL. The Flask
-back end reads only the database and the saved artifacts, so web pages are fast.
+`ml/load_db.py` (the last pipeline step) writes everything to PostgreSQL. The map and
+district pages read these tables. When someone checks one farm (or opens one point), the
+Flask back end runs the saved models live (`backend/app/services/live_forecast.py`): it builds
+that point's features from `monthly_data` with the same code (`ml/features.py`), then LightGBM
+predicts and kNN searches. A test checks that the live answer equals the saved one for all
+287 points (`tests/test_live_forecast.py`).
 
 | Table | Content |
 |---|---|
@@ -479,13 +482,14 @@ so they are in-sample.
 
 ## 7. Tests
 
-Run with `python -m pytest -q` (31 tests).
+Run with `python -m pytest -q` (65 tests).
 
 | File | Checks that… |
 |---|---|
 | `tests/test_clean.py` | reliability 2 (snow) and 3 (cloud) and out-of-range NDVI are dropped; the monthly mean is correct; gaps of 1–2 months are filled, a 3-month gap stays empty, edges are never extrapolated |
 | `tests/test_features.py` | climatology uses training years only; changing month t+1 (NDVI, rain, temperature) changes no feature of month t, even next to an interpolated month; the rain anomaly formula on a hand-made example; the stress and district level rules on hand-made values |
 | `tests/test_api.py` | `/api/map` shape; outside-Lebanon coordinates give 400; the nearest point is correct for a known point; every monitored point counts as inside Lebanon |
+| `tests/test_live_forecast.py` | the API's live LightGBM + kNN forecast equals the saved one for all 287 points (forecast, Z, level, reasons, similar seasons); the point page and "Check my farm" really call the models |
 | `tests/test_agent.py` | the number check rejects invented numbers; a level mismatch is rejected; one retry, then fallback; fallback without an API key; the cache returns the same answer without calling the LLM |
 
 The API and agent-cache tests need the loaded database and are skipped otherwise.
@@ -507,6 +511,5 @@ ml/evaluate.py       Step 6: metrics.json + charts in reports/
 ml/export.py         Step 7: output tables (+ CSV copies)
 ml/load_db.py        write everything to PostgreSQL
 ml/run_pipeline.py   runs all steps in order (--skip-train, --no-db)
-ml/predict_one.py    forecast(point_id) from the CSV outputs (quick check)
 ml/test_case.py      "what if?" tester from the command line
 ```

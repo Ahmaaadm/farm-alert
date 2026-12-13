@@ -1,10 +1,5 @@
-// =====================================================================================
-// types.ts - THE SHAPE OF THE DATA the server sends (no code runs here).
-//
-// TypeScript uses these descriptions to check our code: for example, if a page reads
-// forecast.z_scor (typo), the build fails instead of the website showing nothing.
-// They mirror the answers of the back end (backend/app/routes/*).
-// =====================================================================================
+// The shape of the data we get from the server. There's no code here, only descriptions.
+// TypeScript uses them to catch mistakes, like a typo in a field name.
 
 // The 3 levels of a forecast.
 export type Level = "normal" | "watch" | "stress";
@@ -17,7 +12,7 @@ export interface Meta {
   model_version: string;
 }
 
-// ---------------------------------------------------------------- national map
+// national map
 // One district on the national map (GET /map).
 export interface DistrictMapItem {
   code: string;
@@ -37,7 +32,7 @@ export interface MapResponse {
   national: { n_points: number; pct_stress: number; pct_watch: number; top_districts: string[] };
 }
 
-// ---------------------------------------------------------------- district page
+// district page
 // One month of a district: average greenness (NDVI) and rain, with their normals.
 export interface DistrictHistory {
   month: string;
@@ -70,8 +65,8 @@ export interface DistrictResponse {
   points: DistrictPoint[];
 }
 
-/** One reason of the forecast. "Why" always has 2 toward stress + 1 toward normal. */
-// ---------------------------------------------------------------- farm check
+// One reason of the forecast. "Why" always has 2 toward stress + 1 toward normal.
+// farm check
 // One reason in the "Why" section (e.g. greenness this month vs. normal).
 export interface Driver {
   feature: string;
@@ -152,7 +147,7 @@ export interface RecommendResponse {
   warning: string | null;
 }
 
-// ---------------------------------------------------------------- accounts and farms
+// accounts and farms
 // A logged-in user.
 export interface User {
   id: number;
@@ -183,7 +178,7 @@ export interface Farm extends FarmInput {
   forecast: { target_month: string; level: Level; z_score: number } | null;
 }
 
-// ---------------------------------------------------------------- history
+// history
 // One past check in the history list (GET /history).
 export interface HistoryItem {
   id: number;
@@ -204,4 +199,28 @@ export interface HistoryItem {
 // One past check with its full saved result (GET /history/3).
 export interface HistoryDetail extends HistoryItem {
   result: RecommendResponse;
+}
+
+// One question on the "Get advice" page (POST /ask, GET /ask).
+export interface Question {
+  id: number;
+  question: string;
+  lang: string;
+  on_topic: boolean;        // false = not about farming, so there is no answer
+  answer: string | null;
+  cached: boolean;          // true = reused a saved answer (free)
+  created_at: string;
+}
+
+// GET /ask: my last questions, and how many new ones I can still ask today.
+export interface QuestionList {
+  items: Question[];
+  left_today: number;
+  limit: number;
+}
+
+// POST /ask: the new question, with the updated count.
+export interface AskResponse extends Question {
+  left_today: number;
+  limit: number;
 }

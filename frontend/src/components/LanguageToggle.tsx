@@ -1,7 +1,4 @@
-// =====================================================================================
-// LanguageToggle.tsx - THE "العربية / English" BUTTON in the top bar.
-// It switches the language; i18n/index.ts then flips the page direction (RTL / LTR).
-// =====================================================================================
+// The English / العربية button in the top bar.
 import { useTranslation } from "react-i18next";
 
 export default function LanguageToggle() {

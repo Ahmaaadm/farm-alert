@@ -8,7 +8,7 @@ def app():
     try:
         from sqlalchemy import text
         from backend.app import create_app
-        from backend.app.db import engine
+        from backend.app.database import engine
         application = create_app()
         with engine().connect() as conn:
             n = conn.execute(text("SELECT count(*) FROM predictions")).scalar()
@@ -17,6 +17,7 @@ def app():
     if not n:
         pytest.skip("database is empty: run python -m ml.run_pipeline")
     application.config["TESTING"] = True
+    application.extensions["llm"] = None   # tests never call the real AI (it costs requests)
     return application
 
 
@@ -30,7 +31,7 @@ def make_user(app, client):
     """Register throw-away test users; they (and their farms) are deleted afterwards."""
     import uuid
     from sqlalchemy import text
-    from backend.app.db import engine
+    from backend.app.database import engine
     emails = []
 
     def _make(name="Test Farmer", password="good-password-1"):

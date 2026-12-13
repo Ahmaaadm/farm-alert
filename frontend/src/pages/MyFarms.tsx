@@ -1,15 +1,6 @@
-// =====================================================================================
-// MyFarms.tsx - "MY FARMS"   (address: /farms, logged-in users only)
-//
-// From top to bottom:
-//   1. title + 4 numbers: number of farms, and how many are in stress / watch / normal
-//   2. LEFT : form to add a farm (or edit one): map, name, latitude, longitude, crop, irrigated
-//      RIGHT: one card per saved farm with its current level and 3 buttons:
-//             "Check this farm" (opens Check my farm, already filled in), "Edit", "Delete"
-//
-// Server requests: GET /meta (crops), GET /farms, POST /farms (add),
-//                  PUT /farms/<id> (edit), DELETE /farms/<id>.
-// =====================================================================================
+// "My farms" (/farms), only when logged in.
+// Left: a form to add a farm or change one. Right: your saved farms with their level,
+// and buttons to check, edit or delete each one.
 import { useState, type FormEvent } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
@@ -27,7 +18,7 @@ import type { Farm, FarmInput } from "../types";
 // An empty form (NaN = no latitude/longitude chosen yet).
 const EMPTY: FarmInput = { name: "", lat: NaN, lon: NaN, crop: "", irrigated: false };
 
-/** Address that opens "Check my farm" with this farm filled in and analyzed at once (auto=1). */
+// Address that opens "Check my farm" with this farm filled in and analyzed at once (auto=1).
 export function checkLink(f: FarmInput): string {
   const q = new URLSearchParams({
     lat: String(f.lat),
@@ -44,18 +35,18 @@ export default function MyFarms() {
   const { user } = useAuth();
   const queryClient = useQueryClient();
 
-  // ---------- data from the server
+  // data from the server
   const meta = useQuery({ queryKey: ["meta"], queryFn: getMeta });     // crop list
   const farms = useQuery({ queryKey: ["farms"], queryFn: getFarms });  // my saved farms
 
-  // ---------- the form
+  // the form
   const [form, setForm] = useState<FarmInput>(EMPTY);
   const [editing, setEditing] = useState<number | null>(null);   // id of the farm being edited (null = adding)
   const crops = meta.data?.crops ?? [];
   const crop = form.crop || crops[0] || "";                         // first crop of the list by default
   const hasPlace = Number.isFinite(form.lat) && Number.isFinite(form.lon);
 
-  /** Empty the form and leave edit mode. */
+  // Empty the form and leave edit mode.
   const reset = () => {
     setForm(EMPTY);
     setEditing(null);
@@ -81,19 +72,19 @@ export default function MyFarms() {
     if (hasPlace) save.mutate({ ...form, crop, name: form.name.trim() });
   };
 
-  /** "Edit" button: copy the farm into the form and scroll up to it. */
+  // "Edit" button: copy the farm into the form and scroll up to it.
   const edit = (f: Farm) => {
     setEditing(f.id);
     setForm({ name: f.name, lat: f.lat, lon: f.lon, crop: f.crop, irrigated: f.irrigated });
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  /** "Delete" button: ask first, then delete. */
+  // "Delete" button: ask first, then delete.
   const confirmAndDelete = (f: Farm) => {
     if (window.confirm(t("farms.confirmDelete", { name: f.name }))) remove.mutate(f.id);
   };
 
-  /** Typing in the latitude or longitude box (empty box = not chosen). */
+  // Typing in the latitude or longitude box (empty box = not chosen).
   const setCoord = (which: "lat" | "lon", text: string) =>
     setForm({ ...form, [which]: text === "" ? NaN : Number(text) });
 
@@ -102,7 +93,7 @@ export default function MyFarms() {
 
   return (
     <div className="space-y-5">
-      {/* ---------- 1. title + 4 numbers */}
+      {/* title + 4 numbers */}
       <div>
         <h1 className="text-2xl lg:text-3xl font-bold text-ink">{t("farms.title", { name: user?.name })}</h1>
         <p className="text-black/60 mt-1">{t("farms.subtitle")}</p>
@@ -115,7 +106,7 @@ export default function MyFarms() {
       </div>
 
       <div className="grid gap-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-        {/* ---------- 2a. LEFT: add / edit form */}
+        {/* left: add / edit form */}
         <form onSubmit={submit} className="card space-y-4 self-start lg:sticky lg:top-24">
           <h2 className="card-title !mb-0"><Icon name={editing ? "farm" : "plus"} />{editing ? t("farms.editTitle") : t("farms.addTitle")}</h2>
           <p className="text-sm text-black/60">{t("farms.hint")}</p>
@@ -150,7 +141,7 @@ export default function MyFarms() {
           {!hasPlace && <p className="text-xs text-black/50">{t("check.pickFirst")}</p>}
         </form>
 
-        {/* ---------- 2b. RIGHT: my farms */}
+        {/* right: my farms */}
         <section className="space-y-3">
           {farms.isLoading && <Loading />}
           {farms.isError && <ErrorBox error={farms.error} />}

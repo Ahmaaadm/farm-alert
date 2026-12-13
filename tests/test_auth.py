@@ -29,10 +29,12 @@ def test_duplicate_email_and_weak_password(client, make_user):
 
 
 def test_password_is_stored_hashed(app, make_user):
-    from backend.app.db import fetch_one
+    from sqlalchemy import text
+    from backend.app.database import engine
     u = make_user(password="my-secret-pass")
-    row = fetch_one("SELECT password_hash FROM users WHERE email = :e", e=u["email"])
-    assert "my-secret-pass" not in row["password_hash"]
+    with engine().connect() as conn:
+        stored = conn.execute(text("SELECT password_hash FROM users WHERE email = :e"), {"e": u["email"]}).scalar()
+    assert "my-secret-pass" not in stored
 
 
 def test_browsing_is_public_but_testing_a_farm_needs_login(client, make_user):

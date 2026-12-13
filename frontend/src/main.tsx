@@ -1,13 +1,8 @@
-// =====================================================================================
-// main.tsx - THE STARTING POINT of the website.
-//
-// The browser opens index.html, which loads this file. It puts the whole app (<App />)
-// on the page inside 4 "wrappers"; each wrapper gives every page one extra ability:
-//   1. QueryClientProvider - loads data from the server and remembers it (cache)
-//   2. BrowserRouter       - lets us have several pages with their own address (/, /check, ...)
-//   3. AuthProvider        - knows who is logged in (see auth/AuthContext.tsx)
-//   4. React.StrictMode    - extra warnings while developing (no effect for the user)
-// =====================================================================================
+// Where the app starts. index.html loads this file, and it puts <App /> on the page.
+// The wrappers around <App /> give every page a few extras:
+// - QueryClientProvider: loads data from the server and keeps it for a while
+// - BrowserRouter: lets each page have its own address (/, /check, /farms...)
+// - AuthProvider: knows who is logged in (auth/AuthContext.tsx)
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";

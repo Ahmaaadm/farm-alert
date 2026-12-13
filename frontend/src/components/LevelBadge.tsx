@@ -1,8 +1,5 @@
-// =====================================================================================
-// LevelBadge.tsx - THE COLOURED PILL that shows a level:  ▲ Stress   ● Watch   ✓ Normal
-// It always shows a symbol + the word (never colour alone), so colour-blind users can read it.
-// Usage:   <LevelBadge level="stress" />    or bigger:   <LevelBadge level="stress" large />
-// =====================================================================================
+// The coloured pill that shows a level: ▲ Stress, ● Watch, ✓ Normal.
+// It always has a symbol and a word, not only a colour.
 import { useTranslation } from "react-i18next";
 import { levelColor } from "../levels";
 import type { Level } from "../types";

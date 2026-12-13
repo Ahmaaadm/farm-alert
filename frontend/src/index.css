@@ -1,16 +1,11 @@
-/* =====================================================================================
-   index.css - THE WEBSITE'S STYLES.
-
-   Most styling is written directly in the pages with Tailwind classes, for example
-   className="text-2xl font-bold"  (big bold text). The custom colours (brand, ink,
-   stress, watch...) are defined in tailwind.config.js.
-   Below are a few reusable classes we made ourselves: .card, .btn-primary, .input ...
-   ===================================================================================== */
+/* The website's own styles.
+   Most styling is done with Tailwind classes right in the pages (like "text-2xl font-bold").
+   The colours live in tailwind.config.js. Below are a few classes we use a lot. */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Page background: light grey-green with two soft colour glows at the top. */
+/* page background: light grey-green with two soft glows at the top */
 html, body, #root { min-height: 100%; }
 body {
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans Arabic", Tahoma, sans-serif;
@@ -21,7 +16,7 @@ body {
     #F4F6F1;
 }
 
-/* Our reusable classes (each one is a short name for several Tailwind classes). */
+/* our own classes, each one is a short name for several Tailwind classes */
 @layer components {
   .card { @apply bg-white rounded-2xl shadow-card border border-black/5 p-5; }           /* white box */
   .card-title { @apply flex items-center gap-2 font-semibold text-ink mb-3; }            /* box title with icon */
@@ -32,5 +27,5 @@ body {
   .label { @apply block text-sm font-medium text-black/70; }                             /* text above an input */
 }
 
-/* Maps use the same font as the rest of the page. */
+/* the maps use the same font as the rest of the page */
 .leaflet-container { font-family: inherit; }

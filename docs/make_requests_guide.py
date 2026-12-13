@@ -160,7 +160,7 @@ p("How every user request is handled", SUB)
 p("step by step, with real examples from the running app", SUB)
 add(Spacer(1, 1.5 * cm))
 flow([("Browser", "React website\nlocalhost:5180"), ("Flask API", "backend/\nlocalhost:5000/api"),
-      ("PostgreSQL", "forecasts, users,\nfarms, history"), ("OpenAI", "writes the advice\n(optional)")], height=72, font=9)
+      ("PostgreSQL", "forecasts, users,\nfarms, history"), ("Gemini AI", "writes the advice\n(optional)")], height=72, font=9)
 add(Spacer(1, 1.2 * cm))
 box("<b>How to read this document.</b> Each section is one thing a user does on the website. For each one you see: "
     "what the user does, the exact request the website sends to the server, every step the server takes, which "
@@ -171,8 +171,9 @@ p("<b>Written for:</b> the project owner, to understand and explain the system i
 # ================================================================ big picture
 add(PageBreak())
 p("0. The big picture: two moments", H1)
-p("Everything the website shows comes from the database. The database is filled once a month by the machine-learning "
-  "pipeline; user requests only <b>read</b> it (plus accounts, farms and history, which users write).")
+p("The database is filled once a month by the machine-learning pipeline: the map and district pages <b>read</b> its "
+  "saved forecasts. Checking a farm (and opening its point) <b>runs the trained models live</b> for that one point. "
+  "Users also write accounts, farms and history.")
 p("Moment 1 - once a month (offline, before any user)", H2)
 flow([("New data", "NASA NDVI +\nweather"), ("Clean + features", "monthly values,\nvs. normal"),
       ("LightGBM", "next month's\ngreenness"), ("Level + reasons", "z-score, cut-offs,\n'what if normal'"),
@@ -180,9 +181,10 @@ flow([("New data", "NASA NDVI +\nweather"), ("Clean + features", "monthly values
 p("Command: <font face='Courier'>python -m ml.run_pipeline</font> (about 1-2 minutes). It forecasts all 287 points at once.")
 p("Moment 2 - every user request (online, milliseconds)", H2)
 flow([("User action", "click, form"), ("Website", "React sends an\nHTTP request"), ("Flask API", "checks input,\nlogin, rules"),
-      ("Database", "reads ready\nforecasts"), ("Answer", "JSON shown\non the page")])
-box("<b>Key idea:</b> the machine learning never runs when a user clicks. A click only finds the right point and reads "
-    "its forecast. Only 'Check my farm' does extra live work: it asks the AI (OpenAI) to write advice.")
+      ("Models + DB", "runs LightGBM,\nkNN or reads"), ("Answer", "JSON shown\non the page")])
+box("<b>Key idea:</b> the trained models are loaded once when the server starts. 'Check my farm' and the point page run "
+    "LightGBM and kNN live for one point (about 40 ms); the answer equals the saved one, which a test checks for all "
+    "287 points. 'Check my farm' also asks the AI (Gemini) to write advice.")
 p("All requests at a glance", H2)
 table([["#", "What the user does", "Request", "Login?"],
        ["1", "Opens the website", "GET /api/meta", "no"], ["2", "Looks at the national map / picks a month", "GET /api/map?month=", "no"],
@@ -198,7 +200,7 @@ table([["#", "What the user does", "Request", "Login?"],
 
 # ================================================================ 1 meta
 section("1. Opening the website", "Opens http://localhost:5180", "GET /api/meta",
-        "backend/app/routes/map.py (meta)")
+        "backend/app/routes/national_map.py (meta)")
 p("The first thing every page needs: which months exist, which crops can be chosen, and which model version is live.")
 flow([("Browser", "page loads"), ("GET /api/meta", ""), ("Read DB", "predictions,\ndistrict_summary,\ncrop_rules, model_metrics"),
       ("Answer", "months, crops,\nversion")])
@@ -214,7 +216,7 @@ answer("meta", max_list=3)
 
 # ================================================================ 2 map
 section("2. The national map", "Looks at the map, or picks another month (e.g. April 2022)", "GET /api/map?month=2022-04",
-        "backend/app/routes/map.py (national_map)")
+        "backend/app/routes/national_map.py")
 flow([("Pick month", "dropdown"), ("Check month", "format YYYY-MM,\nmonth exists?"), ("Read districts", "26 districts +\ndistrict_summary"),
       ("National %", "from predictions"), ("Answer", "map colours,\ncards, ranking")])
 p("How the server handles it", H2)
@@ -250,7 +252,7 @@ answer("district")
 
 # ================================================================ 4 metrics
 section("4. Model scores (no web page)", "Nobody on the website: the About page was removed; the scores are kept for the report",
-        "GET /api/model/metrics", "backend/app/routes/model.py")
+        "GET /api/model/metrics", "backend/app/routes/metrics.py")
 p("The website has no 'About the model' page any more, but the scores stay available for the report: in "
   "<font face='Courier'>artifacts/metrics.json</font>, in README_ML.md and through this request. Nothing is computed "
   "live: the scores were calculated by "
@@ -271,7 +273,7 @@ code("status 200\n" + json.dumps({"model_version": r["model_version"], "test_per
 
 # ================================================================ 5 register
 section("5. Register", "Fills name, e-mail, password and clicks 'Create account'", "POST /api/auth/register",
-        "backend/app/routes/auth.py, services/auth.py")
+        "backend/app/routes/auth.py, services/accounts.py")
 flow([("Form", "name, e-mail,\npassword"), ("Validate", "e-mail format,\npassword >= 8"), ("Hash password", "scrypt, never\nstored in clear"),
       ("Save user", "users table"), ("Token", "signed, 7 days")])
 p("How the server handles it", H2)
@@ -304,7 +306,7 @@ request("login_wrong")
 answer("login_wrong")
 
 # ================================================================ 7 me
-section("7. Staying logged in", "Closes the tab and comes back later", "GET /api/auth/me", "services/auth.py (login_required)")
+section("7. Staying logged in", "Closes the tab and comes back later", "GET /api/auth/me", "services/accounts.py (login_required)")
 steps(["When the website starts, it finds a saved token in the browser and asks the server who it belongs to.",
        "The server reads the header <font face='Courier'>Authorization: Bearer &lt;token&gt;</font>, checks the "
        "signature with SECRET_KEY and the age (max 7 days).",
@@ -319,11 +321,11 @@ answer("me")
 # ================================================================ 8 recommend
 section("8. Check my farm (the main request)", "Clicks the field on the map (or types coordinates), chooses the crop and "
         "irrigated yes/no, clicks 'Analyze'", "POST /api/recommend",
-        "routes/recommend.py, services/agent.py, llm.py, rules.py, drivers.py, geo.py")
+        "routes/recommend.py, services/live_forecast.py, location.py, reasons.py, ai/farm_advice.py, ai/provider.py, ai/fallback.py")
 p("Real example: a citrus orchard near Saida, not irrigated (latitude 33.446, longitude 35.3106).")
 flow([("1 Logged in?", "token check"), ("2 Valid input?", "numbers, crop,\nlanguage"), ("3 In Lebanon?", "polygon +2 km"),
-      ("4 Nearest point", "of the 287"), ("5 Forecast", "read predictions")], height=64)
-flow([("6 Evidence", "kNN seasons +\ncrop rule"), ("7 Cache?", "same question\nbefore?"), ("8 AI advice", "OpenAI or\nrule fallback"),
+      ("4 Nearest point", "of the 287"), ("5 Forecast", "LightGBM, live")], height=64)
+flow([("6 Evidence", "kNN, live +\ncrop rule"), ("7 Cache?", "same question\nbefore?"), ("8 AI advice", "Gemini or\nrule fallback"),
       ("9 Guardrails", "3 checks"), ("10 Save + reply", "cache, history,\nanswer")], height=64)
 p("How the server handles it, step by step", H2)
 steps(["<b>Logged in?</b> The token is checked. Without it: 401 'Please log in or register to test a farm.' "
@@ -334,14 +336,14 @@ steps(["<b>Logged in?</b> The token is checked. Without it: 401 'Please log in o
        "border). Else 400 'Location is outside Lebanon'.",
        "<b>Nearest monitored point:</b> the distance to each of the 287 points is computed (haversine, km on the globe) "
        "and the closest is used - here P219 in Saida, 0 km. If it is more than 15 km away, a warning is added.",
-       "<b>Read the ready forecast</b> of that point from <b>predictions</b> (computed by the monthly pipeline): "
-       "level Watch, predicted greenness 0.394 vs. normal 0.409, z = -0.33, and the reasons. <b>No ML runs here.</b>",
-       "<b>Read the evidence:</b> the 5 similar past seasons (<b>similar_seasons</b>, from kNN) - here 2 of 5 became "
+       "<b>Run LightGBM for that point:</b> its months are read from <b>monthly_data</b>, its 15 features are built and the "
+       "model predicts: level Watch, predicted greenness 0.394 vs. normal 0.409, z = -0.33, and the reasons.",
+       "<b>Run kNN:</b> it searches the 5 most similar past seasons in the same district - here 2 of 5 became "
        "stress - and the crop's rule row (<b>crop_rules</b>: what to do for citrus on watch / stress).",
        "<b>Cache:</b> a key 'point | month | crop | irrigated | language | model version' is looked up in "
        "<b>recommendations</b>. If the same question was answered before, that answer is reused at once (no AI cost).",
        "<b>AI advice:</b> a small JSON 'facts package' (place, crop, forecast, reasons, similar seasons, crop rule, "
-       "sensitive period) is sent to OpenAI with fixed instructions: use only these facts, invent no numbers, at most "
+       "sensitive period) is sent to the AI (Gemini) with fixed instructions: use only these facts, invent no numbers, at most "
        "3 actions, answer in JSON, in the chosen language. Time limit 20 seconds. Without an API key this step is "
        "skipped and the rule-based fallback writes the advice from the crop rule.",
        "<b>Three guardrails</b> check the AI answer: (1) valid JSON in the agreed format, (2) its level equals the "
@@ -372,7 +374,7 @@ section("9. The greenness chart under the result", "Sees the chart 'last 24 mont
         "GET /api/points/P219", "backend/app/routes/points.py")
 steps(["After the result arrives, the website asks for the details of the nearest point (P219).",
        "The server reads the point (<b>points</b>, <b>districts</b>), its last 24 months of greenness and normals "
-       "(<b>monthly_data</b>), its latest forecast with the reasons (<b>predictions</b>) and its similar seasons.",
+       "(<b>monthly_data</b>), and runs LightGBM (forecast + reasons) and kNN (similar seasons) for it, live.",
        "The website draws the black line (real greenness), the dashed line (normal) and the coloured dot (forecast)."])
 request("point")
 answer("point")
@@ -448,10 +450,10 @@ table([["Action", "What happens", "Server?"],
 section("13. Summary: database tables and errors", "-", "-", "db/schema.sql")
 p("Which request reads or writes which table", H2)
 table([["Table", "Filled by", "Read by requests", "Written by requests"],
-       ["predictions", "monthly pipeline", "1, 2, 8, 9, 10", "-"],
+       ["predictions", "monthly pipeline", "1, 2, 10", "-"],
        ["district_summary", "monthly pipeline", "1, 2, 3", "-"],
-       ["monthly_data", "monthly pipeline", "3, 9", "-"],
-       ["similar_seasons", "monthly pipeline", "8, 9", "-"],
+       ["monthly_data", "monthly pipeline", "3, 8, 9 (model inputs)", "-"],
+       ["similar_seasons", "monthly pipeline", "- (8, 9 run kNN live)", "-"],
        ["points, districts", "monthly pipeline", "2, 3, 8, 9, 10", "-"],
        ["crop_rules", "monthly pipeline (crop_rules.csv)", "1, 8, 10", "-"],
        ["model_metrics", "monthly pipeline", "1, 4", "-"],

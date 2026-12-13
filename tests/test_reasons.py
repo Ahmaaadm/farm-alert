@@ -3,7 +3,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from backend.app.services.drivers import driver_sentences, format_drivers, normal_text
+from backend.app.services.reasons import driver_sentences, format_drivers, normal_text
 from ml import config as C
 from ml.predict import drivers_from_effects, select_reasons
 

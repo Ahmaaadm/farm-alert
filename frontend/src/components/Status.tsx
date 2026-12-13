@@ -1,8 +1,4 @@
-// =====================================================================================
-// Status.tsx - TWO SMALL BOXES used by every page:
-//   <Loading />          "Loading..." while waiting for the server
-//   <ErrorBox error=.../> a red box with the error message
-// =====================================================================================
+// The "Loading..." box and the red error box, used by every page.
 import { useTranslation } from "react-i18next";
 
 export function Loading() {

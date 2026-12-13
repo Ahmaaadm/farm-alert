@@ -1,8 +1,5 @@
-// =====================================================================================
-// Icon.tsx - SMALL LINE ICONS (drawn with SVG, no icon library needed).
-// Usage:   <Icon name="map" />   or   <Icon name="leaf" size={22} />
-// To add an icon: add a name and its SVG drawing path to the list below.
-// =====================================================================================
+// Small line icons, drawn with SVG so we don't need an icon library.
+// Use it like <Icon name="map" /> or <Icon name="leaf" size={22} />.
 const PATHS: Record<string, string> = {
   leaf: "M11 20A7 7 0 0 1 4 13c0-5 4-9 16-9 0 12-4 16-9 16Zm-7 0c3-6 6-9 11-11",
   map: "M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Zm0 0v14m6-12v14",
@@ -20,6 +17,7 @@ const PATHS: Record<string, string> = {
   spark: "M12 3v4m0 10v4M3 12h4m10 0h4M6 6l2.5 2.5m7 7L18 18M6 18l2.5-2.5m7-7L18 6",
   arrow: "M5 12h14m-6-6 6 6-6 6",
   plus: "M12 5v14M5 12h14",
+  chat: "M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12Zm-12-1h.01M12 11h.01M15 11h.01",
 };
 
 interface Props {

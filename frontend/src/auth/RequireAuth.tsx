@@ -1,11 +1,5 @@
-// =====================================================================================
-// RequireAuth.tsx - A "GUARD" FOR PRIVATE PAGES (My farms, History).
-//
-// Used in App.tsx around the private pages:
-//   - still checking the saved login?  -> show "Loading..."
-//   - not logged in?                   -> go to /login, and come back here after login
-//   - logged in?                       -> show the page
-// =====================================================================================
+// Wraps the pages that need an account (My farms and History).
+// If you're not logged in you're sent to the login page, and come back here after.
 import type { ReactNode } from "react";
 import { Navigate, useLocation } from "react-router-dom";
 import { Loading } from "../components/Status";

@@ -1,15 +1,6 @@
-// =====================================================================================
-// DistrictPage.tsx - ONE DISTRICT   (address: /district/LB44, opened from the map)
-//
-// From top to bottom:
-//   1. header: district name, governorate, forecast month and the district level
-//   2. 4 numbers: % points in stress, % in watch, number of points, rain of the last 12 months
-//   3. "trend": one coloured box per month (the level of each past forecast)
-//   4. two charts: greenness (NDVI) vs normal, and rain vs normal
-//   5. table of the district's monitored points + a small map with them
-//
-// Server request: GET /districts/<code>
-// =====================================================================================
+// One district (/district/LB44), opened by clicking the map.
+// Shows the district level, 4 numbers, the level month by month, the greenness and rain
+// charts, and its monitored points in a table and on a small map.
 import { useQuery } from "@tanstack/react-query";
 import { CircleMarker, MapContainer, TileLayer, Tooltip } from "react-leaflet";
 import { Link, useParams } from "react-router-dom";
@@ -23,7 +14,7 @@ import StatCard from "../components/StatCard";
 import { ErrorBox, Loading } from "../components/Status";
 import { formatMonth, LEVEL_COLOR, levelColor } from "../levels";
 
-/** Adds up a list of numbers. */
+// Adds up a list of numbers.
 function sum(values: number[]): number {
   return values.reduce((total, v) => total + v, 0);
 }
@@ -57,7 +48,7 @@ export default function DistrictPage() {
     <div className="space-y-5">
       <Link to="/" className="inline-flex items-center gap-1 text-sm text-brand hover:underline">← {t("district.back")}</Link>
 
-      {/* ---------- 1. header */}
+      {/* header */}
       <div className="card relative overflow-hidden">
         <div className="absolute inset-y-0 start-0 w-1.5" style={{ background: color }} />
         <div className="flex flex-wrap items-center gap-4 ps-2">
@@ -72,7 +63,7 @@ export default function DistrictPage() {
         </div>
       </div>
 
-      {/* ---------- 2. the 4 numbers */}
+      {/* the 4 numbers */}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label={t("home.pctStress")} value={`${latest?.pct_stress ?? 0}%`} icon="alert" color={LEVEL_COLOR.stress} />
         <StatCard label={t("home.pctWatch")} value={`${latest?.pct_watch ?? 0}%`} icon="eye" color={LEVEL_COLOR.watch} />
@@ -81,7 +72,7 @@ export default function DistrictPage() {
                   hint={`${Math.round(rain12)} mm / ${t("district.normal")} ${Math.round(rainNorm12)} mm`} />
       </div>
 
-      {/* ---------- 3. trend: one box per month, coloured by level (mouse over = details) */}
+      {/* trend: one box per month, coloured by level (mouse over = details) */}
       <section className="card">
         <h2 className="card-title"><Icon name="layers" />{t("district.trend")}</h2>
         <div className="flex gap-1" dir="ltr">
@@ -97,7 +88,7 @@ export default function DistrictPage() {
         </div>
       </section>
 
-      {/* ---------- 4. charts */}
+      {/* charts */}
       <div className="grid gap-5 lg:grid-cols-2">
         <section className="card">
           <h2 className="card-title"><Icon name="leaf" />{t("district.ndviTitle")}</h2>
@@ -109,7 +100,7 @@ export default function DistrictPage() {
         </section>
       </div>
 
-      {/* ---------- 5. points table (left) + points map (right) */}
+      {/* points table (left) + points map (right) */}
       <div className="grid gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
         <section className="card overflow-x-auto">
           <h2 className="card-title"><Icon name="pin" />{t("district.points")} ({d.points.length})</h2>

@@ -1,8 +1,5 @@
-// =====================================================================================
-// RainChart.tsx - THE RAIN CHART on the district page.
-//   blue bars         = the rain of each month (mm)
-//   grey dashed line  = the normal rain for that month
-// =====================================================================================
+// The rain chart on the district page.
+// Blue bars = rain each month, grey dashed line = normal rain.
 import { Bar, CartesianGrid, ComposedChart, Legend, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { useTranslation } from "react-i18next";
 import { formatMonth } from "../levels";

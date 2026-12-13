@@ -1,10 +1,5 @@
-// =====================================================================================
-// PointPickerMap.tsx - THE MAP WHERE THE USER CLICKS TO CHOOSE A FARM LOCATION
-// (used on "Check my farm" and "My farms").
-//
-//   green dot  = the place the user chose
-//   orange dot = the nearest monitored point (shown after Analyze)
-// =====================================================================================
+// The map where you click to choose your farm (on "Check my farm" and "My farms").
+// Green dot = your farm, orange dot = the nearest monitored point.
 import { useEffect, useState } from "react";
 import { CircleMarker, GeoJSON, MapContainer, TileLayer, useMap, useMapEvents } from "react-leaflet";
 import type { FeatureCollection } from "geojson";
@@ -19,7 +14,7 @@ interface Props {
   nearest?: Place | null;                       // the nearest monitored point, if known
 }
 
-/** Listens for clicks on the map and sends the clicked place (with 4 decimals, about 10 m). */
+// Listens for clicks on the map and sends the clicked place (with 4 decimals, about 10 m).
 function ClickHandler({ onPick }: { onPick: Props["onPick"] }) {
   useMapEvents({
     click: (e) => onPick(Number(e.latlng.lat.toFixed(4)), Number(e.latlng.lng.toFixed(4))),
@@ -27,7 +22,7 @@ function ClickHandler({ onPick }: { onPick: Props["onPick"] }) {
   return null;
 }
 
-/** Moves the map to the chosen place (also when it is typed in the boxes). */
+// Moves the map to the chosen place (also when it is typed in the boxes).
 function Recenter({ value }: { value: Props["value"] }) {
   const map = useMap();
   useEffect(() => {

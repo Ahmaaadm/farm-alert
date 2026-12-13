@@ -1,62 +1,67 @@
-"""The logged-in user's history of farm checks.
+"""My history: every farm check a user made (needs a login).
 
-GET    /api/history          my past checks, newest first (summary of each)
-GET    /api/history/<id>     one past check with its full saved result
-DELETE /api/history/<id>     delete one entry
-DELETE /api/history          clear my whole history
+GET    /api/history          my checks, newest first (a short summary of each)
+GET    /api/history/<id>     one check, with the full result as it was shown then
+DELETE /api/history/<id>     delete one check
+DELETE /api/history          delete all my checks
 """
 from flask import Blueprint, g, jsonify, request
-from sqlalchemy import text
+from sqlalchemy import delete, func, select
 
-from backend.app.db import engine, fetch_all, fetch_one, ym
-from backend.app.services.auth import login_required
-from backend.app.services.data import NotFound
+from backend.app.database import db, ym
+from backend.app.errors import NotFound
+from backend.app.models import Check
+from backend.app.services.accounts import login_required
 
 bp = Blueprint("history", __name__)
 MAX_ROWS = 200
 
 
-def _summary(r: dict) -> dict:
-    rec = (r["result"] or {}).get("recommendation") or {}
-    return {"id": r["id"], "created_at": r["created_at"].isoformat(), "lat": r["lat"], "lon": r["lon"],
-            "crop": r["crop"], "irrigated": r["irrigated"], "lang": r["lang"], "point_id": r["point_id"],
-            "district": r["district"], "target_month": ym(r["target_month"]), "level": r["level"],
-            "summary": rec.get("summary"), "source": (r["result"] or {}).get("source")}
+def _summary(check: Check) -> dict:
+    """The short version of a check, for the list."""
+    result = check.result or {}
+    return {"id": check.id, "created_at": check.created_at.isoformat(), "lat": check.lat, "lon": check.lon,
+            "crop": check.crop, "irrigated": check.irrigated, "lang": check.lang, "point_id": check.point_id,
+            "district": check.district, "target_month": ym(check.target_month), "level": check.level,
+            "summary": (result.get("recommendation") or {}).get("summary"), "source": result.get("source")}
+
+
+def _my_check(check_id: int) -> Check:
+    """One of my checks (someone else's check counts as "not found")."""
+    check = db().scalar(select(Check).where(Check.id == check_id, Check.user_id == g.user.id))
+    if check is None:
+        raise NotFound("History entry not found")
+    return check
 
 
 @bp.get("/history")
 @login_required
 def list_history():
     limit = max(1, min(request.args.get("limit", default=MAX_ROWS, type=int) or MAX_ROWS, MAX_ROWS))
-    rows = fetch_all("""SELECT * FROM checks WHERE user_id = :u ORDER BY created_at DESC, id DESC LIMIT :n""",
-                     u=g.user["id"], n=limit)
-    total = fetch_one("SELECT count(*) AS n FROM checks WHERE user_id = :u", u=g.user["id"])["n"]
-    return jsonify({"total": total, "items": [_summary(r) for r in rows]})
+    checks = db().scalars(select(Check).where(Check.user_id == g.user.id)
+                          .order_by(Check.created_at.desc(), Check.id.desc()).limit(limit))
+    total = db().scalar(select(func.count()).select_from(Check).where(Check.user_id == g.user.id))
+    return jsonify({"total": total, "items": [_summary(c) for c in checks]})
 
 
 @bp.get("/history/<int:check_id>")
 @login_required
 def get_check(check_id: int):
-    r = fetch_one("SELECT * FROM checks WHERE id = :i AND user_id = :u", i=check_id, u=g.user["id"])
-    if not r:
-        raise NotFound("History entry not found")
-    return jsonify({**_summary(r), "result": r["result"]})
+    check = _my_check(check_id)
+    return jsonify({**_summary(check), "result": check.result})
 
 
 @bp.delete("/history/<int:check_id>")
 @login_required
 def delete_check(check_id: int):
-    with engine().begin() as conn:
-        n = conn.execute(text("DELETE FROM checks WHERE id = :i AND user_id = :u"),
-                         {"i": check_id, "u": g.user["id"]}).rowcount
-    if not n:
-        raise NotFound("History entry not found")
+    db().delete(_my_check(check_id))
+    db().commit()
     return "", 204
 
 
 @bp.delete("/history")
 @login_required
 def clear_history():
-    with engine().begin() as conn:
-        conn.execute(text("DELETE FROM checks WHERE user_id = :u"), {"u": g.user["id"]})
+    db().execute(delete(Check).where(Check.user_id == g.user.id))
+    db().commit()
     return "", 204

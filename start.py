@@ -34,6 +34,8 @@ VENV_PY = VENV / ("Scripts/python.exe" if WINDOWS else "bin/python")
 REQUIREMENTS = ROOT / "backend" / "requirements.txt"
 INSTALLED_MARK = VENV / ".farm_alert_installed"
 MODEL_FILES = [ROOT / "artifacts" / f for f in ("lgbm_model.txt", "level_cutoffs.json", "train_info.json")]
+# made by the pipeline; the back end needs them to run the models live
+LIVE_FILES = [ROOT / "artifacts" / f for f in ("knn_indexes.joblib", "climatology.parquet")]
 
 
 def say(msg: str) -> None:
@@ -141,7 +143,7 @@ def database_has_forecasts() -> bool:
 
 
 def fill_database(rebuild: bool, retrain: bool) -> None:
-    if not (rebuild or retrain) and database_has_forecasts():
+    if not (rebuild or retrain) and database_has_forecasts() and all(f.exists() for f in LIVE_FILES):
         return
     model_ready = all(f.exists() for f in MODEL_FILES)
     if retrain or not model_ready:

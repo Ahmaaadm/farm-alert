@@ -1,5 +1,5 @@
 """Flask API tests (real database, see conftest.py)."""
-from backend.app.services.data import all_points
+from backend.app.services.forecasts import all_points
 
 
 def test_map_shape(client):
@@ -34,16 +34,19 @@ def test_outside_lebanon_is_400(client):
         assert r.get_json() == {"error": "Location is outside Lebanon"}
 
 
-def test_nearest_point_is_correct_for_a_known_point(client):
-    p = next(x for x in all_points() if x["point_id"] == "P076")
+def test_nearest_point_is_correct_for_a_known_point(app, client):
+    with app.app_context():
+        p = next(x for x in all_points() if x["point_id"] == "P076")
     r = client.get(f"/api/points/nearest?lat={p['lat']}&lon={p['lon']}")
     body = r.get_json()
     assert r.status_code == 200 and body["point_id"] == "P076" and body["distance_km"] == 0
     assert body["warning"] is None
 
 
-def test_every_monitored_point_counts_as_inside_lebanon(client):
-    for p in all_points():
+def test_every_monitored_point_counts_as_inside_lebanon(app, client):
+    with app.app_context():
+        points = all_points()
+    for p in points:
         r = client.get(f"/api/points/nearest?lat={p['lat']}&lon={p['lon']}")
         assert r.status_code == 200, p["point_id"]
 

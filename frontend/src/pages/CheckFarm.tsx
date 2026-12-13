@@ -1,22 +1,10 @@
-// =====================================================================================
-// CheckFarm.tsx - "CHECK MY FARM"   (address: /check)
+// "Check my farm" (/check).
+// Left: pick the place on the map (or type it), the crop, irrigated or not, then Analyze.
+// Right: how it works, and after Analyze the result and the greenness chart.
+// You need to be logged in to press Analyze.
 //
-// LEFT side:
-//   1. title
-//   2. map: click to choose the farm location
-//   3. form: latitude, longitude, crop, irrigated yes/no, and the "Analyze" button
-//      (visitors who are not logged in see "Log in / Register" instead of the button)
-//   4. after a result: "Save as one of my farms"
-// RIGHT side:
-//   5. before Analyze: "How it works" in 3 steps
-//      after Analyze : the result (ResultCard) + the greenness chart of the nearest point
-//
-// The page can also be opened with the farm already filled in, e.g. from "My farms":
-//   /check?lat=33.32&lon=35.47&crop=olives&irrigated=0&auto=1   (auto=1 = analyze at once)
-//
-// Server requests: GET /meta (crop list), POST /recommend (Analyze),
-//                  GET /points/<id> (chart), POST /farms (save the farm).
-// =====================================================================================
+// The page can also open already filled in, for example from My farms:
+//   /check?lat=33.32&lon=35.47&crop=olives&irrigated=0&auto=1   (auto=1 means analyze right away)
 import { useEffect, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useLocation, useSearchParams } from "react-router-dom";
@@ -29,7 +17,7 @@ import Icon from "../components/Icon";
 import ResultCard from "../components/ResultCard";
 import { ErrorBox, Loading } from "../components/Status";
 
-/** Read a farm from the address (?lat=..&lon=..&crop=..&irrigated=1&auto=1), e.g. from "My farms". */
+// Read a farm from the address (?lat=..&lon=..&crop=..&irrigated=1&auto=1), e.g. from "My farms".
 function fromUrl(params: URLSearchParams) {
   const lat = Number(params.get("lat"));
   const lon = Number(params.get("lon"));
@@ -50,13 +38,13 @@ export default function CheckFarm() {
   const queryClient = useQueryClient();
   const initial = useRef(fromUrl(params)).current;   // read the address only once, when the page opens
 
-  // ---------- what the user chose (filled from the address if given)
+  // what the user chose (filled from the address if given)
   const [loc, setLoc] = useState<{ lat: number; lon: number } | null>(initial.loc);
   const [crop, setCrop] = useState(initial.crop);
   const [irrigated, setIrrigated] = useState(initial.irrigated);
   const [farmName, setFarmName] = useState("");
 
-  // ---------- server requests
+  // server requests
   const meta = useQuery({ queryKey: ["meta"], queryFn: getMeta });   // crop list
   // "rec" = the Analyze request; after it, the history list must be reloaded
   const rec = useMutation({
@@ -76,7 +64,7 @@ export default function CheckFarm() {
   const chosenCrop = crop || crops[0] || "";              // first crop of the list by default
   const lang = i18n.language === "ar" ? "ar" : "en";      // the advice is written in the page language
 
-  /** "Analyze" button: send the farm to the server. */
+  // "Analyze" button: send the farm to the server.
   const analyze = () => {
     if (loc && chosenCrop && user) {
       save.reset();   // hide the "Saved." message of a previous farm
@@ -84,7 +72,7 @@ export default function CheckFarm() {
     }
   };
 
-  /** Typing in the latitude or longitude box (the other value is kept, or a default in Lebanon). */
+  // Typing in the latitude or longitude box (the other value is kept, or a default in Lebanon).
   const setCoord = (which: "lat" | "lon", text: string) => {
     const n = Number(text);
     if (Number.isNaN(n)) return;
@@ -123,20 +111,20 @@ export default function CheckFarm() {
 
   return (
     <div className="grid gap-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-      {/* ================= LEFT side */}
+      {/* left side */}
       <div className="space-y-4">
-        {/* ---------- 1. title */}
+        {/* title */}
         <div>
           <h1 className="text-2xl lg:text-3xl font-bold text-ink">{t("check.title")}</h1>
           <p className="text-black/60 mt-1">{t("check.hint")}</p>
         </div>
 
-        {/* ---------- 2. map */}
+        {/* map */}
         <div className="card !p-3">
           <PointPickerMap value={loc} onPick={(lat, lon) => setLoc({ lat, lon })} nearest={nearest} />
         </div>
 
-        {/* ---------- 3. form */}
+        {/* form */}
         <div className="card grid grid-cols-2 gap-4">
           <label className="label">{t("check.lat")}
             <input type="number" step="0.0001" className="input" dir="ltr"
@@ -179,7 +167,7 @@ export default function CheckFarm() {
           {user && !loc && <p className="col-span-2 text-xs text-black/50">{t("check.pickFirst")}</p>}
         </div>
 
-        {/* ---------- 4. save the checked location as one of my farms (after a result) */}
+        {/* save the checked location as one of my farms (after a result) */}
         {user && rec.data && loc && (
           <form className="card space-y-3" onSubmit={(e) => {
             e.preventDefault();
@@ -200,12 +188,12 @@ export default function CheckFarm() {
         )}
       </div>
 
-      {/* ================= RIGHT side */}
+      {/* right side */}
       <div className="space-y-5">
         {rec.isError && <ErrorBox error={rec.error} />}
         {rec.isPending && <Loading />}
 
-        {/* ---------- 5a. before Analyze: "How it works" */}
+        {/* before Analyze: "How it works" */}
         {!rec.data && !rec.isPending && (
           <div className="card h-full min-h-[420px] flex flex-col justify-center">
             <h2 className="text-xl font-bold text-ink">{t("check.howTitle")}</h2>
@@ -221,7 +209,7 @@ export default function CheckFarm() {
           </div>
         )}
 
-        {/* ---------- 5b. after Analyze: the result + the greenness chart */}
+        {/* after Analyze: the result + the greenness chart */}
         {rec.data && <ResultCard data={rec.data} />}
         {rec.data && point.data && (
           <section className="card">

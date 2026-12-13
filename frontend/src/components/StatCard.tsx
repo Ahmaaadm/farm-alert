@@ -1,8 +1,5 @@
-// =====================================================================================
-// StatCard.tsx - A WHITE BOX WITH ONE BIG NUMBER, an icon and a coloured line on top.
-// Used for the 4 numbers at the top of the map, district, farms and history pages.
-// Example:   <StatCard label="In stress" value="12%" icon="alert" color="#A8432F" />
-// =====================================================================================
+// A white box with one big number, an icon and a coloured line on top.
+// We use it for the 4 numbers at the top of most pages.
 import type { ReactNode } from "react";
 import Icon from "./Icon";
 

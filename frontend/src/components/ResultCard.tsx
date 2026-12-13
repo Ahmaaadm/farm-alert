@@ -1,15 +1,6 @@
-// =====================================================================================
-// ResultCard.tsx - THE RESULT OF A FARM CHECK (on "Check my farm" and "History").
-//
-// From top to bottom:
-//   1. coloured header: level, forecast month, summary sentence, 3 numbers
-//      (Forecast greenness, Normal greenness, z = how far below/above normal)
-//   2. notes: e.g. "the AI was not available, this advice comes from the crop rules"
-//   3. Why: the reasons from the model (▼ red pushes toward stress, ▲ green toward normal)
-//   4. Evidence: similar past seasons and what happened the month after
-//   5. Recommended actions
-//   6. Confidence + disclaimer
-// =====================================================================================
+// The result of a farm check (on "Check my farm" and in "History").
+// Top to bottom: the coloured header with the level and 3 numbers, a few notes, why,
+// similar past seasons, what to do, and how sure we are.
 import { useTranslation } from "react-i18next";
 import { formatMonth, levelColor } from "../levels";
 import type { RecommendResponse } from "../types";
@@ -23,12 +14,12 @@ const CONFIDENCE_COLOR = {
   low: levelColor("stress"),
 };
 
-/** "+1.20" for positive numbers, "-1.38" for negative ones. */
+// "+1.20" for positive numbers, "-1.38" for negative ones.
 function withSign(n: number): string {
   return n > 0 ? `+${n.toFixed(2)}` : n.toFixed(2);
 }
 
-/** One of the 3 number boxes in the coloured header. */
+// One of the 3 number boxes in the coloured header.
 function NumberBox({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-xl bg-white/15 px-2 py-2">
@@ -48,7 +39,7 @@ export default function ResultCard({ data }: { data: RecommendResponse }) {
 
   return (
     <div className="card !p-0 overflow-hidden" data-testid="result-card">
-      {/* ---------- 1. coloured header */}
+      {/* coloured header */}
       <div className="p-5 text-white" style={{ background: `linear-gradient(135deg, ${color}, ${color}d9)` }}>
         <div className="flex flex-wrap items-center gap-3">
           <span className="rounded-full bg-white/95 px-1 py-0.5"><LevelBadge level={advice.level} large /></span>
@@ -68,7 +59,7 @@ export default function ResultCard({ data }: { data: RecommendResponse }) {
       </div>
 
       <div className="p-5 space-y-5">
-        {/* ---------- 2. notes (only shown when there is something to say) */}
+        {/* notes (only shown when there is something to say) */}
         {(data.warning || isRuleBased || data.cached) && (
           <div className="space-y-1 text-sm">
             {data.warning && <p className="rounded-xl bg-watch/10 text-watch px-3 py-2">⚠ {data.warning}</p>}
@@ -79,7 +70,7 @@ export default function ResultCard({ data }: { data: RecommendResponse }) {
           </div>
         )}
 
-        {/* ---------- 3. Why */}
+        {/* Why */}
         <section data-testid="why">
           <h3 className="card-title"><Icon name="chart" />{t("check.why")}</h3>
           <ul className="space-y-2">
@@ -111,7 +102,7 @@ export default function ResultCard({ data }: { data: RecommendResponse }) {
           )}
         </section>
 
-        {/* ---------- 4. Evidence: similar past seasons (chip colour = what happened next) */}
+        {/* Evidence: similar past seasons (chip colour = what happened next) */}
         <section>
           <h3 className="card-title"><Icon name="layers" />{t("check.evidence")}</h3>
           <p className="text-black/80">{advice.evidence}</p>
@@ -125,7 +116,7 @@ export default function ResultCard({ data }: { data: RecommendResponse }) {
           </div>
         </section>
 
-        {/* ---------- 5. Recommended actions (numbered 1, 2, 3...) */}
+        {/* Recommended actions (numbered 1, 2, 3...) */}
         <section>
           <h3 className="card-title"><Icon name="check" />{t("check.actions")}</h3>
           <ol className="space-y-2">
@@ -141,7 +132,7 @@ export default function ResultCard({ data }: { data: RecommendResponse }) {
           </ol>
         </section>
 
-        {/* ---------- 6. Confidence + disclaimer */}
+        {/* Confidence + disclaimer */}
         <div className="flex flex-wrap items-center justify-between gap-2 text-sm border-t border-black/5 pt-4">
           <span className="inline-flex items-center gap-2">{t("check.confidence")}:
             <b className="rounded-full px-2.5 py-0.5 text-white text-xs" style={{ background: confidenceColor }}>{t(`confidence.${advice.confidence}`)}</b>

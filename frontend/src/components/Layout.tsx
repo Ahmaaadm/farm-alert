@@ -1,16 +1,11 @@
-// =====================================================================================
-// Layout.tsx - THE FRAME AROUND EVERY PAGE:
-//   1. the green top bar: logo, menu links, user name / login buttons, language button
-//   2. <Outlet />: the place where the current page is shown (see App.tsx)
-//   3. the footer: disclaimer + data sources
-// =====================================================================================
+// The frame around every page: the green bar at the top, the page itself, and the footer.
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../auth/AuthContext";
 import Icon from "./Icon";
 import LanguageToggle from "./LanguageToggle";
 
-/** Style of a menu link: white and bold when it is the page we are on. */
+// menu link style: white and bold for the page we're on
 function menuLinkClass({ isActive }: { isActive: boolean }): string {
   const look = isActive ? "bg-white text-brand font-semibold shadow-sm" : "text-white/85 hover:bg-white/10 hover:text-white";
   return `inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm transition ${look}`;
@@ -28,10 +23,10 @@ export default function Layout() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      {/* ---------- 1. top bar (stays at the top when scrolling: "sticky") */}
+      {/* top bar, it stays visible when you scroll */}
       <header className="sticky top-0 z-[1000] bg-gradient-to-r from-brand-dark via-brand to-brand-mid text-white shadow-lift">
         <div className="max-w-page mx-auto px-4 lg:px-8 py-3 flex flex-wrap items-center gap-x-6 gap-y-2">
-          {/* logo + name: click to go to the map */}
+          {/* logo and name, click to go back to the map */}
           <NavLink to="/" className="flex items-center gap-3 me-auto">
             <span className="grid place-items-center h-10 w-10 rounded-2xl bg-white/15 ring-1 ring-white/25">
               <Icon name="leaf" size={22} />
@@ -42,15 +37,16 @@ export default function Layout() {
             </span>
           </NavLink>
 
-          {/* menu: "My farms" and "History" only appear after login */}
+          {/* menu, "My farms" and "History" only show up after login */}
           <nav className="flex flex-wrap gap-1">
             <NavLink to="/" end className={menuLinkClass}><Icon name="map" size={16} />{t("nav.home")}</NavLink>
             <NavLink to="/check" className={menuLinkClass}><Icon name="pin" size={16} />{t("nav.check")}</NavLink>
             {user && <NavLink to="/farms" className={menuLinkClass}><Icon name="farm" size={16} />{t("nav.farms")}</NavLink>}
             {user && <NavLink to="/history" className={menuLinkClass}><Icon name="layers" size={16} />{t("nav.history")}</NavLink>}
+            {user && <NavLink to="/ask" className={menuLinkClass}><Icon name="chat" size={16} />{t("nav.ask")}</NavLink>}
           </nav>
 
-          {/* right side: user name + "Log out", or "Log in" + "Register"; then the language button */}
+          {/* user name + log out, or log in + register, then the language button */}
           <div className="flex items-center gap-2 text-sm">
             {user ? (
               <>
@@ -74,12 +70,11 @@ export default function Layout() {
         </div>
       </header>
 
-      {/* ---------- 2. the current page */}
+      {/* the current page goes here (see App.tsx) */}
       <main className="flex-1 w-full max-w-page mx-auto px-4 lg:px-8 py-6">
         <Outlet />
       </main>
 
-      {/* ---------- 3. footer */}
       <footer className="border-t border-black/5 bg-white/60">
         <div className="max-w-page mx-auto px-4 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-2 text-xs text-black/55">
           <span className="inline-flex items-center gap-1.5"><Icon name="leaf" size={14} />{t("app.title")} · {t("about.disclaimer")}</span>

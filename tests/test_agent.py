@@ -5,9 +5,9 @@ from types import SimpleNamespace
 
 import pytest
 
-from backend.app.services import agent
-from backend.app.services.llm import OpenAIChat, make_llm
-from backend.app.services.rules import fallback_recommendation, in_sensitive_period
+from backend.app.services.ai import farm_advice as agent
+from backend.app.services.ai.provider import OpenAIChat, make_llm
+from backend.app.services.ai.fallback import fallback_recommendation, in_sensitive_period
 
 CONTEXT = {
     "language": "en",
@@ -170,7 +170,7 @@ def test_sensitive_period_parser():
 # ------------------------------------------------------------------ cache (needs the database)
 def test_cache_returns_same_output(app, client, make_user):
     from sqlalchemy import text
-    from backend.app.db import engine
+    from backend.app.database import engine
     fake = FakeLLM()                          # would fail if called
     app.config["LLM_CLIENT"] = fake
     body = {"lat": 33.82, "lon": 35.91, "crop": "grapes", "irrigated": True, "lang": "en"}
