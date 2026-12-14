@@ -8,7 +8,7 @@ just calls  complete(system, messages)  and gets the reply text back:
 Which AI is used is set in .env:
     LLM_PROVIDER=openai     works with OpenAI, and with any service that copies OpenAI's API.
                             We use Google Gemini this way (free): OPENAI_API_KEY = the Gemini key,
-                            OPENAI_BASE_URL = Gemini's address, LLM_MODEL = gemini-3.5-flash
+                            OPENAI_BASE_URL = Gemini's address, LLM_MODEL = gemini-3.5-flash-lite
     LLM_PROVIDER=anthropic  Anthropic's Claude (ANTHROPIC_API_KEY)
 No key at all: make_llm() returns None and the website uses the crop rules instead (fallback.py).
 

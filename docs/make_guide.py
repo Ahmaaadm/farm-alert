@@ -352,7 +352,7 @@ add(PageBreak())
 
 # =========================================================== 9
 p("9. The AI advisor", H1)
-p("The AI (Google's language model <font face='Courier'>gemini-3.5-flash</font>; OpenAI models also work) receives the facts package and "
+p("The AI (Google's language model <font face='Courier'>gemini-3.5-flash-lite</font>; OpenAI models also work) receives the facts package and "
   "writes a one-sentence summary, the reasons, the evidence, up to 3 actions with reasons, a confidence level and a "
   "disclaimer, in English or Arabic.")
 box("<b>The rule:</b> the ML models decide the risk; the AI only explains it and suggests actions from the crop rules. "

@@ -8,6 +8,7 @@ Step by step:
    past seasons (services/live_forecast.py); and read the crop's rules
 3. get the advice: reuse the saved one if this exact check was already done,
    otherwise ask the AI (services/ai/farm_advice.py) and save its answer
+   (crop-rule answers, used when the AI is off or slow, are not saved)
 4. save the whole result in the user's history, and send it back
 """
 from flask import Blueprint, current_app, g, jsonify
@@ -46,12 +47,15 @@ def recommend():
         # the tests put a fake AI in app.config["LLM_CLIENT"]; normally it's the one made at start-up
         llm = current_app.config.get("LLM_CLIENT") or current_app.extensions.get("llm")
         advice, source = farm_advice.recommend(context, rule, llm)
-        # save it ("do nothing" if two requests for the same check arrive at the same time)
-        db().execute(insert(Recommendation).values(
-            cache_key=key, point_id=point["point_id"], target_month=pred.target_month, crop=req.crop,
-            irrigated=req.irrigated, lang=req.lang, context=context, output=advice, source=source,
-        ).on_conflict_do_nothing(index_elements=["cache_key"]))
-        db().commit()
+        # save only the AI's answers: if the AI was slow or off, the crop-rule answer is not saved,
+        # so the next check of this farm asks the AI again ("do nothing" if two requests for the
+        # same check arrive at the same time)
+        if source == "llm":
+            db().execute(insert(Recommendation).values(
+                cache_key=key, point_id=point["point_id"], target_month=pred.target_month, crop=req.crop,
+                irrigated=req.irrigated, lang=req.lang, context=context, output=advice, source=source,
+            ).on_conflict_do_nothing(index_elements=["cache_key"]))
+            db().commit()
 
     # 4. the result the website shows
     forecast = forecast_json(pred, req.lang)

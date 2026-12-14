@@ -189,3 +189,18 @@ def test_cache_returns_same_output(app, client, make_user):
         app.config.pop("LLM_CLIENT", None)
         with engine().begin() as conn:
             conn.execute(text("DELETE FROM recommendations WHERE point_id = 'P076' AND crop = 'grapes'"))
+
+
+def test_crop_rule_answers_are_not_cached(app, client, make_user):
+    """If the AI is off or too slow, the crop-rule answer is shown but not saved,
+    so the next check of the same farm asks the AI again."""
+    from sqlalchemy import text
+    from backend.app.database import engine
+    body = {"lat": 33.82, "lon": 35.91, "crop": "wheat", "irrigated": False, "lang": "en"}
+    h = make_user()["headers"]
+    first = client.post("/api/recommend", json=body, headers=h).get_json()     # tests have no AI
+    second = client.post("/api/recommend", json=body, headers=h).get_json()
+    assert first["source"] == second["source"] == "fallback"
+    assert first["cached"] is False and second["cached"] is False
+    with engine().connect() as conn:
+        assert conn.execute(text("SELECT count(*) FROM recommendations WHERE source = 'fallback'")).scalar() == 0

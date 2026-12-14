@@ -154,7 +154,7 @@ crop rule) to the AI model. The provider is set in `.env`:
 |---|---|
 | `LLM_PROVIDER=openai` (default) | uses `OPENAI_API_KEY`; model `LLM_MODEL`, default `gpt-5.4-mini` |
 | `LLM_PROVIDER=anthropic` | uses `ANTHROPIC_API_KEY`; model `LLM_MODEL`, default `claude-sonnet-5-5` |
-| Google Gemini (free tier) | `LLM_PROVIDER=openai`, the Gemini key in `OPENAI_API_KEY`, `OPENAI_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/`, `LLM_MODEL=gemini-3.5-flash` |
+| Google Gemini (free tier) | `LLM_PROVIDER=openai`, the Gemini key in `OPENAI_API_KEY`, `OPENAI_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/`, `LLM_MODEL=gemini-3.5-flash-lite` |
 
 All providers sit behind the same small interface (`backend/app/services/ai/provider.py`), so the
 guardrails below are identical. The answer is checked:
